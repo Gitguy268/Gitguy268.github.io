@@ -55,6 +55,7 @@
         <li><a href="#textarea">Textarea</a></li>
         <li><a href="#liquidframe">LiquidFrame</a></li>
         <li><a href="#flashnack">Flashnack</a></li>
+        <li><a href="#bumva">Bumva</a></li>
       </ul>
       <h2>Games</h2>
       <ul>
@@ -1004,6 +1005,42 @@ npx vite preview --port 5292    # or double-click start.command on a Mac</code><
 
   <h2 id="flashnack-credits">Credits</h2>
   <p>A GPL-3.0 port of <a href="https://github.com/lofilogic/flashback-raw-editor">LoFi Logic</a>: its colour pipeline, shaders, LUTs, grain and look settings. Film looks from the Flashback app, t3mujinpack (MIT), Pat David's RawTherapee set (CC BY-SA 4.0) and CSSgram (MIT). Not affiliated with LoFi Logic or Flashback.</p>
+</article>
+
+<article class="doc" id="bumva" data-look="reel" style="--accent:#c2410c">
+  <header class="banner">
+    <h1>Bumva</h1>
+    <p class="tagline">Edit video and sound in the browser, with nothing uploaded, no account and no watermark.</p>
+    <ul class="facts"><li>Editors</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/bumva.webp" width="1440" height="900" loading="lazy" alt="Bumva editing a sale video: a red frame with a big 50% OFF title and stars, the text settings on the right and a multi-track timeline below"></figure>
+
+  <h2 id="bumva-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/bumva/">gitguy268.github.io/bumva</a>, or download <code>bumva-web.zip</code> from the <a href="https://github.com/Gitguy268/bumva/releases/tag/latest">latest release</a> and run <code>start.command</code>. From source you need Node.js 22 or newer:</p>
+  <pre><code>npm ci
+npm run build
+npm run preview    # http://localhost:8720, or double-click start.command</code></pre>
+
+  <h2 id="bumva-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Workspace</th><th>For</th></tr>
+    <tr><td>Design</td><td>Templates, titles, shapes, stickers, animations, transitions, sound effects, aspect presets</td></tr>
+    <tr><td>Edit</td><td>Split, trim, ripple, roll, slip, slide, keyframes, speed</td></tr>
+    <tr><td>Cut</td><td>Remove silence or still picture, lossless cut and join, timelines for Premiere, Resolve and Final Cut</td></tr>
+    <tr><td>Colour</td><td>Wheels, curves, LUTs, looks, green screen, scopes</td></tr>
+    <tr><td>Audio</td><td>Mixer, effects, noise reduction, loudness normalising</td></tr>
+    <tr><td>Captions</td><td>Whisper speech to text in the browser, cut video by deleting words</td></tr>
+  </table></div>
+
+  <h2 id="bumva-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Decode and encode</strong>Mediabunny and the browser's WebCodecs, so files never leave the computer</li>
+    <li><strong>Picture</strong>A WebGL2 compositor shared by preview and export</li>
+    <li><strong>Commands</strong>Every edit is a named command, used by the interface, <code>window.bumva</code> and the MCP bridge</li>
+  </ol>
+
+  <h2 id="bumva-limits">Limits</h2>
+  <p>Made for Chrome, Edge and Brave. No multicam, plugins, motion tracking or background removal yet, and speeding up a clip changes its pitch. Test media was generated, so real camera footage is less tried.</p>
 </article>
 
 <article class="doc" id="retro-zip" data-look="pixel" style="--accent:#db2777;--banner-bg:#1e1b4b">
