@@ -13,9 +13,10 @@
 <meta property="og:description" content="Things that run on your own device: record players, a Windows 9x desktop, image editors, private browsers, terminal tools, local AI, and games starring Spot the black labrador.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gitguy268.github.io/">
-<link rel="stylesheet" href="styles/base.css?v=20261102-1">
-<link rel="stylesheet" href="styles/site.css?v=20261102-1">
-<link rel="stylesheet" href="styles/shell.css?v=20261102-1">
+<link rel="stylesheet" href="styles/base.css?v=20261130-1">
+<link rel="stylesheet" href="styles/site.css?v=20261130-1">
+<link rel="stylesheet" href="styles/shell.css?v=20261130-1">
+<link rel="stylesheet" href="fx/fx.css?v=20261130-1">
 </head>
 <body>
 <div id="chooser" class="experience chooser" hidden>
@@ -43,14 +44,15 @@
 <div id="website" class="experience website">
 <a class="skip" href="#projects">Skip to projects</a>
 
-<header class="hero">
+<header class="hero fx-grain">
   <div class="site-top"><a href="?view=website" class="wordmark">lvw.</a><span class="site-kicker">Personal projects</span><a class="switch-link" href="?view=choose">Switch experience <span aria-hidden="true">↗</span></a></div>
   <canvas aria-hidden="true"></canvas>
-  <p class="hero-eyebrow">Hi, I’m</p>
+  <p class="hero-eyebrow" data-fx-scramble="600">Hi, I’m</p>
   <h1 data-glass><span>Lucas</span> <span>van de</span> <span>Weerd</span></h1>
   <p data-glass>I make things that run on your own device: record players, a Windows 9x desktop, image editors, private browsers, terminal tools, local AI, and games starring Spot the black labrador.</p>
-  <div class="hero-bottom"><a class="hero-cta" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="hero-aside" href="https://github.com/Gitguy268">Gitguy268 on GitHub ↗</a></div>
+  <div class="hero-bottom"><a class="hero-cta fx-press" data-fx-sound="click" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="hero-aside" href="https://github.com/Gitguy268">Gitguy268 on GitHub ↗</a></div>
 </header>
+<div class="fx-marquee project-marquee" aria-hidden="true"><div class="fx-track" id="project-marquee"></div></div>
 
 <nav class="dock" aria-label="Sections">
   <a href="#projects">Projects</a>
@@ -588,12 +590,21 @@
     </div>
   </section>
 
+  <section class="cta-band fx-rise" aria-labelledby="cta-heading">
+    <h2 id="cta-heading">Have an idea, a bug, or a job for Spot?</h2>
+    <p>Every project here started as a small itch. Tell me yours, or follow along as new ones land.</p>
+    <div class="cta-actions"><a class="cta-primary fx-press" data-fx-sound="click" href="mailto:l.a.vandeweerd@gmail.com">Email me</a><a class="cta-secondary" href="https://github.com/Gitguy268">Follow on GitHub <span aria-hidden="true">↗</span></a></div>
+  </section>
+
 </main>
 
 <footer>
+  <p class="footer-count"><span data-fx-dots id="footer-count">60</span> <span>projects, all made on my own computer.</span></p>
   <p>The glass at the top runs the shaders of <a href="https://github.com/iyinchao/liquid-glass-studio">Liquid Glass Studio</a> by Charles Yin. The type is Anybody and Atkinson Hyperlegible Next. This page makes no network requests beyond its own files.</p>
   <p>The <a href="docs/index.html">docs</a> explain how every project works. <a href="https://github.com/Gitguy268/Gitguy268.github.io">Source of this page</a>, MIT licence.</p>
   <p class="cursor-picker" id="cursor-picker" role="group" aria-label="Cursor style" hidden>Cursor: <button type="button" data-cursor-pick="system" aria-pressed="true">System</button> <button type="button" data-cursor-pick="vinyl" aria-pressed="false">Vinyl</button> <button type="button" data-cursor-pick="glass" aria-pressed="false">Liquid glass</button> <button type="button" data-cursor-pick="spot" aria-pressed="false">Spot’s fur</button></p>
+  <p class="footer-tools"><button type="button" class="sound-toggle" data-fx-sound-toggle aria-pressed="false">Sounds</button> <a href="privacy.html">Privacy</a></p>
+  <div class="fx-footer-word" aria-hidden="true">lvw.</div>
 </footer>
 <a class="to-top" href="?view=website"><span aria-hidden="true">↑</span> Back to top</a>
 
@@ -601,6 +612,7 @@
 <section id="terminal" class="experience terminal-experience" aria-label="Terminal portfolio" hidden></section>
 <section id="desktop" class="experience desktop-experience" aria-label="Windows 98 desktop" hidden></section>
 <noscript><p class="noscript-note">You’re viewing the complete website. The terminal and desktop experiences use JavaScript.</p></noscript>
-<script src="scripts/app.js?v=20261102-1" defer></script>
+<script src="fx/fx.js?v=20261130-1" defer></script>
+<script src="scripts/app.js?v=20261130-1" defer></script>
 </body>
 </html>

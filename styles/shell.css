@@ -68,7 +68,7 @@ body[data-view="choose"],body[data-view="terminal"] { background:var(--terminal-
 @media(max-width:650px) {
  .chooser { padding:18px 12px; }.boot-body {padding:25px 18px 20px;}.ascii-name {font-size:12px;}.boot-intro {font-size:12px;}.boot-body h1 {font-size:15px;}
  .experience-option {grid-template-columns:32px 1fr;gap:0 10px;padding:10px 5px;}.experience-option small {grid-column:2;font-size:11px;}.experience-option strong {font-size:14px;}
- .command-line {gap:6px;font-size:11px;}.command-line input {width:60px;}.chooser-footer {font-size:10px;}
+ .command-line {gap:6px;font-size:11px;}.command-line input {width:60px;}.chooser-footer {font-size:12px;}
  .terminal-experience {padding:12px;}.terminal-content {padding:16px;}.terminal-command-help {grid-template-columns:1fr;gap:2px;}.terminal-command-help dd {margin-bottom:10px;}
 }
 @media(max-height:620px) {

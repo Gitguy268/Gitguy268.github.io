@@ -91,6 +91,8 @@ The presentation lives in `styles/`; terminal behavior, the desktop, and the pur
 
 The three featured projects are the Four Stem Player, the Ultra-Realistic Vinyl Player, and edu-code-camp. Their public destinations were checked in the browser during implementation. Unpublished projects retain that status and have no invented demo links.
 
+`fx/` holds the page effects: film grain on the hero, the project marquee, cards that rise in as you scroll, the call-to-action band, the dot-grid project count and the fade-out footer word. It is a copy of `fx` from [glassform](https://github.com/Gitguy268/glassform), and app.js adds the classes. Interface sounds stay off until you press **Sounds** in the footer. With reduced motion turned on, everything shows at once and the marquee is hidden. `privacy.html` lists everything the site stores, which is a few settings in your own browser.
+
 The terminal-style `404.html` provides links home and to the website. GitHub Pages serves it for missing paths.
 
 ## The glass
