@@ -89,6 +89,7 @@
       <ul>
         <li><a href="#lvw-harness">LvW-harness</a></li>
         <li><a href="#usb-llms">USB LLMS</a></li>
+        <li><a href="#omni">omni.cpp</a></li>
         <li><a href="#tabshell">TabShell</a></li>
         <li><a href="#needle">needle</a></li>
         <li><a href="#spot-cli">spot</a></li>
@@ -2061,6 +2062,44 @@ lvw serve                          # web UI on http://127.0.0.1:7878</code></pre
 
   <h2 id="usb-llms-credits">Credits</h2>
   <p>MIT licence, written from scratch to replace USB-Uncensored-LLM and Portable-AI-USB by techjarves. Ollama, Open WebUI and the models keep their own licences and are downloaded separately. Source: <a href="https://github.com/Gitguy268/usb-llms">Gitguy268/usb-llms</a>.</p>
+</article>
+
+<article class="doc" id="omni" data-look="terminal" style="--accent:#a78bfa">
+  <header class="banner">
+    <h1>omni.cpp</h1>
+    <p class="tagline">One runner for generative models (GGUF) and static graphs (ONNX), on your own computer.</p>
+    <ul class="facts"><li>Terminal &amp; AI</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/omni.webp" width="1440" height="900" loading="lazy" alt="The omni web page with the Qwen3.5 0.8B model loaded: it was sent a photo of a black labrador and describes it in one sentence"></figure>
+
+  <h2 id="omni-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/omni.cpp/">gitguy268.github.io/omni.cpp</a> and pick a model file: it runs in the tab and nothing is uploaded. For the command line, <code>brew install gitguy268/tap/omni</code> (after <code>brew trust gitguy268/tap</code>), download a build from the <a href="https://github.com/Gitguy268/omni.cpp/releases/tag/latest">latest release</a>, or build it:</p>
+  <pre><code>sh scripts/deps.sh
+cmake -S . -B build -G Ninja
+cmake --build build
+./build/omni doctor</code></pre>
+
+  <h2 id="omni-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Task</th><th>Command</th></tr>
+    <tr><td>Chat and code</td><td><code>omni chat model.gguf</code></td></tr>
+    <tr><td>Pictures and OCR</td><td><code>omni see</code>, <code>omni ocr</code></td></tr>
+    <tr><td>Speech</td><td><code>omni transcribe</code>, <code>omni speak</code>, <code>omni talk</code></td></tr>
+    <tr><td>Music, images, video</td><td><code>omni music</code>, <code>omni image</code>, <code>omni video</code></td></tr>
+    <tr><td>ONNX models</td><td><code>omni classify</code>, <code>detect</code>, <code>embed</code>, <code>tabular</code>, <code>policy</code>, <code>tensor</code></td></tr>
+    <tr><td>Any file</td><td><code>omni info</code> says what it is and whether it can run</td></tr>
+    <tr><td>Server</td><td><code>omni serve --models ~/models</code>: a web page and OpenAI-style endpoints</td></tr>
+  </table></div>
+
+  <h2 id="omni-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Generative path</strong>llama.cpp, stable-diffusion.cpp and whisper.cpp linked into one binary on one shared ggml</li>
+    <li><strong>Static path</strong>omni's own ONNX engine with 178 operators; ONNX Runtime takes over when it is installed and an operator is missing</li>
+    <li><strong>Browser</strong>the same core in WebAssembly, with a WebGPU build for browsers that support it</li>
+  </ol>
+
+  <h2 id="omni-limits">Limits</h2>
+  <p>Not every model format can run, and omni says why for each one. The ONNX engine is slower than ONNX Runtime. Video is experimental, and images and video do not work in the browser yet. Tested on an M4 Mac and on Linux; Windows and other GPUs are untried.</p>
 </article>
 
 <article class="doc" id="tabshell" data-look="terminal" style="--accent:#4ade80">
