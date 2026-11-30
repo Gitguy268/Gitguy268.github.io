@@ -107,6 +107,7 @@
         <li><a href="#cozy-christmas-lab">Cozy Christmas Lab</a></li>
         <li><a href="#vinyl-player">Vinyl Player</a></li>
         <li><a href="#vinyl-player-for-spotify">Vinyl Player for Spotify</a></li>
+        <li><a href="#ye-layers">YE LAYERS</a></li>
       </ul>
     </div>
   </details>
@@ -2647,6 +2648,31 @@ bin/container here alpine echo hello</code></pre>
     <li><strong>The deck</strong>Shows the current track on a spinning record</li>
   </ol>
   <p>It shares its idea with my other early <a href="#vinyl-player">Vinyl Player</a>. The Realistic Vinyl Player is the remake of that one, for your own files only, with real physics.</p>
+</article>
+
+<article class="doc" id="ye-layers" data-look="paper" style="--accent:#111111">
+  <header class="banner">
+    <h1>YE LAYERS</h1>
+    <p class="tagline">Album and single covers split into a 3D stack of layers, by depth or by color.</p>
+    <ul class="facts"><li>Experiments</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/ye-layers.webp" width="1440" height="900" loading="lazy" alt="YE LAYERS splitting an original test picture of mountains and a red sun into five depth layers, shown at an angle with thin frames"></figure>
+
+  <h2 id="ye-layers-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/ye-layers/">gitguy268.github.io/ye-layers</a>. There is no build step: clone the repo and double-click <code>start.command</code>, or serve the folder:</p>
+  <pre><code>python3 -m http.server 8794 --bind 127.0.0.1</code></pre>
+
+  <h2 id="ye-layers-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Control</th><th>Does</th></tr>
+    <tr><td>Albums / Singles</td><td>16 albums and 18 solo singles</td></tr>
+    <tr><td>Depth</td><td>Layers by distance, from Depth Anything V2 Small in the browser (WebGPU or WebAssembly)</td></tr>
+    <tr><td>Color</td><td>Layers by color, k-means in Lab space, instant</td></tr>
+    <tr><td>Layers, Spread</td><td>2 to 8 layers and how far apart they sit; drag to orbit, arrows to step, Esc to close</td></tr>
+  </table></div>
+
+  <h2 id="ye-layers-limits">Limits</h2>
+  <p>Covers come from Apple's iTunes CDN, so the site needs a connection. The depth model is 25 to 50 MB on first use. Tested in Chromium only. Fan project, not affiliated with Ye, YEEZY or Apple.</p>
 </article>
 
 <nav class="pager" aria-label="Previous and next page" hidden></nav>
