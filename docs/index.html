@@ -103,6 +103,7 @@
       <h2>Experiments</h2>
       <ul>
         <li><a href="#spot-moodboard">Spot Moodboard</a></li>
+        <li><a href="#spot-gallery">Spot Gallery</a></li>
         <li><a href="#spot-screensaver">Spot Screensaver</a></li>
         <li><a href="#cozy-christmas-lab">Cozy Christmas Lab</a></li>
         <li><a href="#vinyl-player">Vinyl Player</a></li>
@@ -2531,7 +2532,40 @@ bin/container here alpine echo hello</code></pre>
   </ol>
 
   <h2 id="spot-moodboard-limits">Limits</h2>
-  <p>The pictures of Spot are not under the MIT licence. Board positions live in one browser only. Tested in Chromium and WebKit, on desktop and phone sizes.</p>
+  <p>The pictures of Spot are not under the MIT licence; they are CC BY-SA 4.0, see the <a href="#spot-gallery">Spot Gallery</a>. Board positions live in one browser only. Tested in Chromium and WebKit, on desktop and phone sizes.</p>
+</article>
+
+<article class="doc" id="spot-gallery" data-look="spot" style="--accent:#c8202f;--banner-bg:linear-gradient(180deg, #f6f3ee 0%, #e9e2d6 100%)">
+  <header class="banner">
+    <div class="card">
+      <h1>Spot Gallery</h1>
+      <p class="tagline">Every picture, animation and 3D model of Spot the black lab from my repositories, free to reuse under CC BY-SA 4.0.</p>
+      <ul class="facts"><li>Experiments</li><li>CC BY-SA 4.0 (media)</li><li>MIT licence (code)</li><li>Available online</li></ul>
+    </div>
+  </header>
+  <figure><img src="../images/spot-gallery.webp" width="1440" height="900" loading="lazy" alt="The Spot gallery: filter chips and a grid of photos, AI portraits and game screenshots of a black labrador"></figure>
+
+  <h2 id="spot-gallery-run">Run it</h2>
+  <p>Open the live page, or download the repository and double-click <code>index.html</code>: it runs from your disk without a server.</p>
+
+  <h2 id="spot-gallery-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Control</th><th>What it does</th></tr>
+    <tr><td>Filters</td><td>All, Photos, AI portraits, Art &amp; logos, Games &amp; apps, Animations, 3D</td></tr>
+    <tr><td>Click a picture</td><td>Opens the viewer; <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Esc</kbd> closes</td></tr>
+    <tr><td>Download</td><td>The full picture, the animation or the <code>.glb</code> model</td></tr>
+    <tr><td>Copy credit</td><td>A ready-made CC BY-SA credit line with a link to that picture</td></tr>
+  </table></div>
+
+  <h2 id="spot-gallery-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Sources</strong>A script downloads each file from the Spot repositories on GitHub</li>
+    <li><strong>Privacy</strong>All metadata is stripped and collar tags are pixelated; only the author and licence are written back as XMP</li>
+    <li><strong>Page</strong>One index.html with inline CSS and JavaScript; the list is a plain script, so it also works from file://</li>
+  </ol>
+
+  <h2 id="spot-gallery-limits">Limits</h2>
+  <p>There are no real videos of Spot yet: the animations are recordings of his games. Merchandise is left out. Tested in Chromium and WebKit, on desktop and phone sizes.</p>
 </article>
 
 <article class="doc" id="spot-screensaver" data-look="spot" style="--accent:#d7263d;--banner-bg:repeating-linear-gradient(#5a3a22 0 34px, #3d271a 34px 36px)">
