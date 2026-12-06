@@ -60,6 +60,12 @@
   }
   $('#featured').hidden = false;
   $('#project-controls').hidden = false;
+  // Page effects (fx/fx.js runs after this script): cards rise in, the marquee and footer count come from the cards.
+  $$('#website .project').forEach(card => card.classList.add('fx-rise'));
+  $$('#website .project-grid, #featured-grid').forEach(grid => grid.setAttribute('data-fx-stagger', ''));
+  const names = projects.map(p => `<span>${escape(p.title)}</span>`).join('');
+  $('#project-marquee').innerHTML = names + names; // twice, so the loop is seamless
+  for (const el of [$('#footer-count'), $('#project-count'), $('[data-filter="all"] span')]) el.textContent = projects.length;
   let filter = 'all';
   function filterProjects() {
     const query = $('#project-search').value.trim().toLowerCase(); let count = 0;
