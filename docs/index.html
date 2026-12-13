@@ -73,6 +73,7 @@
         <li><a href="#archium">Archium</a></li>
         <li><a href="#web-pak">web-pak</a></li>
         <li><a href="#glassform">glassform</a></li>
+        <li><a href="#scrapefire">scrapefire</a></li>
         <li><a href="#hillium">Hillium</a></li>
         <li><a href="#skyhold">Skyhold</a></li>
         <li><a href="#openfinder">OpenFinder</a></li>
@@ -1328,6 +1329,42 @@ npm run dev</code></pre>
 
   <h2 id="glassform-limits">Limits</h2>
   <p>Live page content refracts only in Chromium; Firefox and Safari get a snapshot or blur-only CSS glass over plain HTML. Close to native glass, not identical: tints and dark cards differ most.</p>
+</article>
+
+<article class="doc" id="scrapefire" data-look="terminal" style="--accent:#fb923c">
+  <header class="banner">
+    <h1>scrapefire</h1>
+    <p class="tagline">Firecrawl's API on your own machine, powered by Scrapling. No key, no Docker, no Redis.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>Python</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/scrapefire.webp" width="1440" height="900" loading="lazy" alt="The scrapefire web page: the headline Firecrawl's API on your own machine, a pip install line with a copy button, and terminal commands to serve, scrape, crawl and map"></figure>
+
+  <h2 id="scrapefire-run">Run it</h2>
+  <pre><code>pip install "scrapefire[mcp] @ git+https://github.com/Gitguy268/scrapefire"
+python -m patchright install chromium
+scrapefire serve</code></pre>
+  <p>Then point any Firecrawl SDK at <code>http://127.0.0.1:3002</code> with any API key.</p>
+
+  <h2 id="scrapefire-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Task</th><th>Command</th></tr>
+    <tr><td>One page to markdown</td><td><code>scrapefire scrape URL</code></td></tr>
+    <tr><td>JSON with your LLM</td><td><code>scrapefire scrape URL --schema '{...}'</code></td></tr>
+    <tr><td>A whole site</td><td><code>scrapefire crawl URL --limit 20</code></td></tr>
+    <tr><td>List a site's URLs</td><td><code>scrapefire map URL --search words</code></td></tr>
+    <tr><td>Search the web</td><td><code>scrapefire search "query" --scrape</code></td></tr>
+    <tr><td>AI agents</td><td><code>scrapefire mcp</code></td></tr>
+  </table></div>
+
+  <h2 id="scrapefire-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Fetch</strong>Plain HTTP with a Chrome fingerprint first; a browser for JavaScript pages; Scrapling's stealth browser for Cloudflare and other bot walls</li>
+    <li><strong>Clean</strong>Main content only, hidden text dropped, links made absolute, then markdown</li>
+    <li><strong>Answer</strong>Firecrawl's v1 and v2 response shapes, with a SQLite cache, change tracking and any OpenAI-compatible LLM for JSON</li>
+  </ol>
+
+  <h2 id="scrapefire-limits">Limits</h2>
+  <p>No page actions (click, type), PDFs or webhooks yet. Jobs live in memory and are lost on restart. Search needs your own SearXNG; DuckDuckGo answered with a bot check during testing. Only the Python Firecrawl SDK was tested, not LangChain, n8n or Dify. Tested on macOS, and on Ubuntu in CI.</p>
 </article>
 
 <article class="doc" id="rubber-hose-revue" data-look="reel" style="--accent:#b45309">
