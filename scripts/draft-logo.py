@@ -12,7 +12,7 @@ args = p.parse_args()
 if args.output.suffix.lower() != '.svg' or args.output.exists():
     p.error('Choose an unused .svg file')
 project = Path(os.environ.get('LVW_SVG', Path(__file__).resolve().parents[3] / 'ml-lab/lvw-svg'))
-venv = Path.home() / '.venvs/lvw-svg-mlx/bin/python'
+venv = project / '.mlx/bin/python'
 python = os.environ.get('LVW_PYTHON', venv if venv.is_file() else sys.executable)
 if not (project / 'predict.py').is_file():
     p.error('Set LVW_SVG to the local Unlimited-Vector-Text directory')
