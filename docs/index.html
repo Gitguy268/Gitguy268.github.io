@@ -74,6 +74,7 @@
         <li><a href="#web-pak">web-pak</a></li>
         <li><a href="#glassform">glassform</a></li>
         <li><a href="#scrapefire">scrapefire</a></li>
+        <li><a href="#speakturn">speakturn</a></li>
         <li><a href="#hillium">Hillium</a></li>
         <li><a href="#skyhold">Skyhold</a></li>
         <li><a href="#openfinder">OpenFinder</a></li>
@@ -1365,6 +1366,44 @@ scrapefire serve</code></pre>
 
   <h2 id="scrapefire-limits">Limits</h2>
   <p>No page actions (click, type), PDFs or webhooks yet. Jobs live in memory and are lost on restart. Search needs your own SearXNG; DuckDuckGo answered with a bot check during testing. Only the Python Firecrawl SDK was tested, not LangChain, n8n or Dify. Tested on macOS, and on Ubuntu in CI.</p>
+</article>
+
+<article class="doc" id="speakturn" data-look="paper" style="--accent:#3e63dd">
+  <header class="banner">
+    <h1>speakturn</h1>
+    <p class="tagline">A presentation timer and teleprompter for your speaking notes, made for short slides and speakers taking turns.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>English and Dutch</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/speakturn.webp" width="1440" height="900" loading="lazy" alt="The speakturn editor: a total of 2:24 above a timeline coloured by speaker, the notes on the left and five slides with their speaker and time on the right"></figure>
+
+  <h2 id="speakturn-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/speakturn/">gitguy268.github.io/speakturn</a> or the <a href="https://speakturn-zeta.vercel.app/">copy on Vercel</a>. Offline: download <code>speakturn-web.zip</code> from the <a href="https://github.com/Gitguy268/speakturn/releases/tag/latest">latest release</a> and double-click <code>index.html</code>; there is nothing to build.</p>
+
+  <h2 id="speakturn-use">Use it</h2>
+  <pre><code># Why bees matter @Noor 0:45
+One in three bites of our food needs a pollinator. [show photo]
+
+# Interview @Sam 1:00
+We spoke to a beekeeper...</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>Key</th><th>In the prompter</th></tr>
+    <tr><td>Space</td><td>Scroll on or off; the first press starts the clock</td></tr>
+    <tr><td>← →</td><td>Previous or next slide, also from a presentation clicker</td></tr>
+    <tr><td>↑ ↓</td><td>Faster or slower</td></tr>
+    <tr><td>+ −</td><td>Text size</td></tr>
+    <tr><td>P, M, F</td><td>Pause the clock, mirror, full screen</td></tr>
+    <tr><td>Esc</td><td>Finish and see planned against spoken time per slide</td></tr>
+  </table></div>
+
+  <h2 id="speakturn-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Notes</strong>One <code>#</code> line per slide with an optional <code>@speaker</code> and <code>m:ss</code>; slides without a time get one from their words at 140 a minute</li>
+    <li><strong>PowerPoint</strong>A small zip reader and the browser's DecompressionStream pull titles, speaker notes and rehearsed timings out of a .pptx, with no library</li>
+    <li><strong>Prompter</strong>Each slide scrolls past the reading line in exactly its planned time; the clock bar shows the slide time, the total, ahead or behind and whose turn is next</li>
+  </ol>
+
+  <h2 id="speakturn-limits">Limits</h2>
+  <p>Only .pptx is imported, not .key, .odp or .ppt, and the prompter shows text only. Tested in Chromium on desktop and an emulated phone; not yet in Safari, Firefox or with a real clicker. iPhones can't show a page element full screen.</p>
 </article>
 
 <article class="doc" id="rubber-hose-revue" data-look="reel" style="--accent:#b45309">
