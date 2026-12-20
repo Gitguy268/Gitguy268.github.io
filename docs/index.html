@@ -32,6 +32,7 @@
       <ul>
         <li><a href="#ultra-realistic-vinyl-player">Ultra-Realistic Vinyl Player</a></li>
         <li><a href="#ultra-realistic-cassette-deck">Ultra-Realistic Cassette Deck</a></li>
+        <li><a href="#fm-dial">fm-dial</a></li>
         <li><a href="#vinyl-shelf">Vinyl Shelf</a></li>
         <li><a href="#stem-player">Four Stem Player</a></li>
         <li><a href="#realistic-vinyl-player">Realistic Vinyl Player</a></li>
@@ -257,6 +258,49 @@ npm run dev</code></pre>
 
   <h2 id="ultra-realistic-cassette-deck-credits">Credits</h2>
   <p>MIT licence, with third-party notices in the repository’s NOTICE. Built on the engine of the Ultra-Realistic Vinyl Player. Dolby and Compact Cassette are trademarks of their owners; the deck shows no maker’s name and this project isn’t affiliated with anyone. Source: <a href="https://github.com/Gitguy268/ultra-realistic-cassette-deck">Gitguy268/ultra-realistic-cassette-deck</a>.</p>
+</article>
+
+<article class="doc" id="fm-dial" data-look="vinyl" style="--accent:#c9893a">
+  <header class="banner">
+    <h1>fm-dial</h1>
+    <p class="tagline">A 1950s tube radio in your browser, tuned to real internet radio stations, with static between them.</p>
+    <ul class="facts"><li>Players</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/fm-dial.webp" width="1440" height="900" loading="lazy" alt="A walnut-coloured 1950s tube radio on a teak sideboard in the evening, its glass dial lit and printed with station names, the magic eye glowing green, a control strip below"></figure>
+
+  <h2 id="fm-dial-run">Run it</h2>
+  <p>Open the <a href="https://gitguy268.github.io/fm-dial/">live version</a>, or download <code>fm-dial.html</code> from the <a href="https://github.com/Gitguy268/fm-dial/releases/tag/latest">latest release</a> and double-click it; the stations still come from the internet. To run it yourself with Node 22 or newer:</p>
+  <pre><code>npm ci
+npm run dev</code></pre>
+  <p>Open <code>http://localhost:5196/</code> and press <strong>FM</strong>.</p>
+
+  <h2 id="fm-dial-use">Use it</h2>
+  <ul>
+    <li>The piano keys switch the set on and pick the band; OFF switches it off and TONE swaps music for speech. The dial lamps light at once, the magic eye after a few seconds, and the sound comes once the tubes are warm.</li>
+    <li>Turn the right knob (a flick spins it on), drag the pointer along the glass, or use the arrow keys. Between stations you hear static; on a station the hiss falls away.</li>
+    <li>FM holds stations from your country, MW the region within 2,000 km, SW one station per country worldwide, each printed on the glass by name.</li>
+    <li>Pick another home country and the dial is printed anew. There are day and evening light, several camera views, and a path-traced Photo mode with WebGPU.</li>
+  </ul>
+
+  <h2 id="fm-dial-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>The directory</strong>Radio Browser, read live: https streams only, placed on the scales by the frequency in their name or a hash of their id</li>
+    <li><strong>Reception</strong>A small signal model: FM capture and quieting, AM whistles, MW stronger after dark, SW fading, weaker with distance</li>
+    <li><strong>The static</strong>An AudioWorklet with FM hiss, AM crackle and lightning, and the volume pot’s scratch</li>
+    <li><strong>The receiver</strong>The stream and the static through a band filter, a tube, a small speaker and a room, with mains hum</li>
+    <li><strong>The set</strong>A Forma model in 42 watertight parts under CC0 textures, with a printed glass dial lit from behind</li>
+  </ol>
+
+  <h2 id="fm-dial-limits">Limits</h2>
+  <ul>
+    <li>Streams without CORS headers play without the tube, speaker and room; in a test run one in nine was like that.</li>
+    <li>Stations come and go in the directory, so one on the dial can go dead; it then sounds like a dead carrier.</li>
+    <li>No long wave, no song titles, no presets, and it needs the internet.</li>
+    <li>No real phone has been tested, and nobody has listened through the checks: they measure levels.</li>
+  </ul>
+
+  <h2 id="fm-dial-credits">Credits</h2>
+  <p>MIT licence, with third-party notices in the repository’s NOTICE. Stations from Radio Browser, textures and the room from Poly Haven (CC0), modelled with Forma. The radio shows no maker’s name and copies no real set. Source: <a href="https://github.com/Gitguy268/fm-dial">Gitguy268/fm-dial</a>.</p>
 </article>
 
 <article class="doc" id="vinyl-shelf" data-look="vinyl" style="--accent:#e8762a">
