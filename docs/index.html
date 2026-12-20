@@ -75,6 +75,7 @@
         <li><a href="#glassform">glassform</a></li>
         <li><a href="#scrapefire">scrapefire</a></li>
         <li><a href="#speakturn">speakturn</a></li>
+        <li><a href="#linkclean">LinkClean</a></li>
         <li><a href="#hillium">Hillium</a></li>
         <li><a href="#skyhold">Skyhold</a></li>
         <li><a href="#openfinder">OpenFinder</a></li>
@@ -1404,6 +1405,32 @@ We spoke to a beekeeper...</code></pre>
 
   <h2 id="speakturn-limits">Limits</h2>
   <p>Only .pptx is imported, not .key, .odp or .ppt, and the prompter shows text only. Tested in Chromium on desktop and an emulated phone; not yet in Safari, Firefox or with a real clicker. iPhones can't show a page element full screen.</p>
+</article>
+
+<article class="doc" id="linkclean" data-look="glass" style="--accent:#0a7c5e;--glow-1:#6ee7b7;--glow-2:#a5f3fc">
+  <header class="banner">
+    <h1>LinkClean</h1>
+    <p class="tagline">Copy a link. The trackers go, the link stays.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>macOS 14+, Apple silicon</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/linkclean.webp" width="1440" height="900" loading="lazy" alt="The LinkClean page: a shop link whose gclid and utm parameters are struck through in red, each with its model score, above the headline Copy a link. The trackers go, the link stays."></figure>
+
+  <h2 id="linkclean-run">Run it</h2>
+  <pre><code>brew install --cask gitguy268/tap/linkclean</code></pre>
+  <p>Or download the zip from the <a href="https://github.com/Gitguy268/linkclean/releases">releases</a>. The app is signed ad hoc, not notarised, so the first time macOS blocks it: open System Settings, Privacy &amp; Security, and click Open Anyway. The project page is <a href="https://gitguy268.github.io/linkclean/">gitguy268.github.io/linkclean</a>.</p>
+
+  <h2 id="linkclean-use">Use it</h2>
+  <p>Copy any link. A moment later the clipboard holds the same link without its trackers. Click the link in the menu bar to see what was removed, undo a clean, pause cleaning or have it open at login.</p>
+
+  <h2 id="linkclean-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Watch</strong>Every 0.3 s the app checks whether the clipboard changed, and only reads it when macOS reports a web link that isn't from a password manager</li>
+    <li><strong>Score</strong>Browser Guard's url_cleaner model scores each query parameter from 0 to 1 in the context of the whole link, through the ONNX Runtime C API from Swift</li>
+    <li><strong>Clean</strong>Parameters at 0.5 or more go unless the keep-list protects them (token, nonce, sig, code, state…); the rest of the link stays byte for byte, and Undo puts the original back</li>
+  </ol>
+
+  <h2 id="linkclean-limits">Limits</h2>
+  <p>Apple silicon only and not notarised. On Browser Guard's real test links the model removed 71% of trackers and 4 of 140 needed parameters. Short opaque trackers such as Bing's <code>sp</code> are kept, and only a clipboard that holds exactly one link is cleaned.</p>
 </article>
 
 <article class="doc" id="rubber-hose-revue" data-look="reel" style="--accent:#b45309">
