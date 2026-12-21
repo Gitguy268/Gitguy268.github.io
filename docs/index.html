@@ -77,6 +77,7 @@
         <li><a href="#scrapefire">scrapefire</a></li>
         <li><a href="#speakturn">speakturn</a></li>
         <li><a href="#linkclean">LinkClean</a></li>
+        <li><a href="#agent-smiley">Agent Smiley</a></li>
         <li><a href="#hillium">Hillium</a></li>
         <li><a href="#skyhold">Skyhold</a></li>
         <li><a href="#openfinder">OpenFinder</a></li>
@@ -1475,6 +1476,32 @@ We spoke to a beekeeper...</code></pre>
 
   <h2 id="linkclean-limits">Limits</h2>
   <p>Apple silicon only and not notarised. On Browser Guard's real test links the model removed 71% of trackers and 4 of 140 needed parameters. Short opaque trackers such as Bing's <code>sp</code> are kept, and only a clipboard that holds exactly one link is cleaned.</p>
+</article>
+
+<article class="doc" id="agent-smiley" data-look="terminal" style="--accent:#1f8f45">
+  <header class="banner">
+    <h1>Agent Smiley</h1>
+    <p class="tagline">One face for all your coding agents.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>macOS 14+, Apple silicon</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/agent-smiley.webp" width="1440" height="900" loading="lazy" alt="The Agent Smiley page: a terminal where an agent asks Run npm test? 1 Yes 2 No, with a yellow surprised smiley over its corner, next to the headline One face for all your coding agents."></figure>
+
+  <h2 id="agent-smiley-run">Run it</h2>
+  <pre><code>brew install --cask gitguy268/tap/agent-smiley</code></pre>
+  <p>Or download the zip from the <a href="https://github.com/Gitguy268/agent-smiley/releases">releases</a>. The app is signed ad hoc, not notarised, so the first time macOS blocks it: open System Settings, Privacy &amp; Security, and click Open Anyway. The project page is <a href="https://gitguy268.github.io/agent-smiley/">gitguy268.github.io/agent-smiley</a>.</p>
+
+  <h2 id="agent-smiley-use">Use it</h2>
+  <p>Open the app and let it watch the agents it finds. The face floats on top of your windows on every Space; drag it anywhere. Green means your agents are working, yellow that one waits on you (a permission prompt or a question), red that they are done. The menu lists every session with its folder and state.</p>
+
+  <h2 id="agent-smiley-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Hook</strong>Setup adds six hooks to Claude Code and Codex, and a small plugin to opencode, next to everything already there</li>
+    <li><strong>Report</strong>On each event the hook runs the app's binary, which writes the session's state to a small file in ~/.agent-smiley and always exits 0</li>
+    <li><strong>Show</strong>The app reads that folder twice a second: yellow wins over green, green over red, gray when no session runs</li>
+  </ol>
+
+  <h2 id="agent-smiley-limits">Limits</h2>
+  <p>Apple silicon only and not notarised. Codex asks you once to trust the new hooks. Stopping Claude Code with Esc sends no event, so the face stays green until your next prompt, and opencode sessions stay red for up to 12 hours after you quit.</p>
 </article>
 
 <article class="doc" id="rubber-hose-revue" data-look="reel" style="--accent:#b45309">
