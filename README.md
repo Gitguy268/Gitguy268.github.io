@@ -17,7 +17,6 @@
 
 Plain HTML, CSS, and JavaScript, with locally hosted fonts and screenshots. Nothing to install and no build step.
 
-<!-- run-steps:start -->
 ## Run it locally, step by step
 
 1. **Get the code:**
@@ -35,7 +34,6 @@ Plain HTML, CSS, and JavaScript, with locally hosted fonts and screenshots. Noth
 
 3. **Open <http://localhost:8000/>** in your browser. Press `Ctrl+C` in the terminal to stop.
 
-<!-- run-steps:end -->
 
 ## Three ways in
 
