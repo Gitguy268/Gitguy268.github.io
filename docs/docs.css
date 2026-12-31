@@ -210,7 +210,7 @@ main:focus { outline: none; }
   max-width: 76ch;
   margin: 0 auto;
 }
-.js .doc:not(.current) { display: none; }
+.js .doc:not(.current), .js:not(.ready) .layout { display: none; } /* .ready comes from docs.js, so nothing jumps while loading */
 /* a page link scrolls to the very top, so the phone menu stays in view */
 .js .doc { scroll-margin-top: 100vh; }
 .doc + .doc { margin-top: 96px; }

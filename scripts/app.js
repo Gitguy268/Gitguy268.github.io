@@ -9,6 +9,7 @@
     id: card.dataset.project, category: card.dataset.category, status: card.dataset.status,
     title: $('h3', card).textContent, description: $('p:not(.note)', card).textContent,
     credit: $('.project-credit', card).innerHTML, demo: card.dataset.demo || '', demoLabel: $('.demo-link', card)?.textContent.trim() || 'Try it ↗', source: card.dataset.source || '',
+    where: card.dataset.status !== 'public' ? 'Not published yet' : card.dataset.demo ? 'Available online' : 'On GitHub',
     image: $('img', card)?.getAttribute('src') || '', alt: $('img', card)?.alt || '', card,
   }));
   const about = $$('#about p').map(p => p.textContent);
@@ -17,7 +18,7 @@
   const styles = new Map();
   function loadScript(path) {
     if (!scripts.has(path)) scripts.set(path, new Promise((resolve,reject) => {
-      const script = document.createElement('script'); script.src = path + '?v=20261018-1';
+      const script = document.createElement('script'); script.src = path + '?v=20261231-1';
       script.onload = resolve; script.onerror = () => { scripts.delete(path); script.remove(); reject(new Error('This experience could not load. Please try again.')); };
       document.head.append(script);
     }));
@@ -25,7 +26,7 @@
   }
   function loadStyle(path) {
     if (!styles.has(path)) styles.set(path, new Promise((resolve,reject) => {
-      const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = path + '?v=20261018-1';
+      const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = path + '?v=20261231-1';
       link.onload = resolve; link.onerror = () => { styles.delete(path); link.remove(); reject(new Error('The desktop style could not load. Please try again.')); };
       document.head.append(link);
     }));
@@ -35,7 +36,7 @@
     return `<div class="project-actions"><a class="action" href="docs/index.html#${escape(project.id)}">Docs</a>${project.demo ? `<a class="action" href="${escape(project.demo)}" target="_blank" rel="noopener noreferrer">${escape(project.demoLabel)}</a>` : ''}${project.source ? `<a class="action" href="${escape(project.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</div>`;
   }
   function details(project, image = true) {
-    return `${image && project.image ? `<img class="detail-image" src="${escape(project.image)}" alt="${escape(project.alt)}" width="720" height="450">` : ''}<p class="detail-category">${escape(categoryLabel(project.category))} / ${project.status === 'public' ? 'Available online' : 'Not published yet'}</p><h2>${escape(project.title)}</h2><p>${escape(project.description)}</p>${links(project)}<p class="detail-credit">${project.credit}</p>`;
+    return `${image && project.image ? `<img class="detail-image" src="${escape(project.image)}" alt="${escape(project.alt)}" width="720" height="450">` : ''}<p class="detail-category">${escape(categoryLabel(project.category))} / ${project.where}</p><h2>${escape(project.title)}</h2><p>${escape(project.description)}</p>${links(project)}<p class="detail-credit">${project.credit}</p>`;
   }
   const cursors = ['system', 'vinyl', 'glass', 'spot'];
   function setCursor(name, save = true) {
@@ -52,7 +53,7 @@
   $('#cursor-picker').hidden = false;
   window.Portfolio = { $, $$, escape, projects, categories, categoryLabel, about, contact, details, links, loadScript, loadStyle, navigate, cursors, setCursor };
   // The semantic project articles above are the single source of content for every experience.
-  for (const id of ['stem-player', 'ultra-realistic-vinyl-player', 'edu-code-camp']) {
+  for (const id of ['midair', 'ultra-realistic-vinyl-player', 'whole-fly']) {
     const project = projects.find(p => p.id === id);
     const card = project.card.cloneNode(true); card.removeAttribute('id');
     for (const key of Object.keys(card.dataset)) delete card.dataset[key];
@@ -193,4 +194,5 @@
     else { if (getView() === 'website') window.Glass?.resume(); if (getView() === 'desktop') mountedDesktop?.setActive(true); }
   });
   route();
+  document.body.classList.add('ready');
 })();

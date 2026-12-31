@@ -5,6 +5,9 @@ button,input,textarea { font:inherit; }
 button { cursor:pointer; }
 a,button { touch-action:manipulation; }
 .experience { min-height:100svh; }
+/* Until app.js is ready: show the chosen view only, and hold back what it is about to move. */
+body[data-view="choose"]:not(.ready) .chooser { display:grid !important; }
+body:not(.ready):is([data-view="choose"],[data-view="terminal"],[data-view="desktop"]) .website,body[data-view="website"]:not(.ready) :is(#projects,.website footer) { display:none; }
 .wordmark { color:inherit; font:700 1.2rem/1 var(--display); text-decoration:none; }
 body[data-view="choose"],body[data-view="terminal"] { background:var(--terminal-bg); color:var(--terminal-ink); }
 .chooser { display:grid; place-items:center; padding:36px 24px; font:14px/1.65 var(--mono); }
