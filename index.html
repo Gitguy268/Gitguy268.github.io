@@ -13,12 +13,23 @@
 <meta property="og:description" content="Things that run on your own device: record players, a Windows 9x desktop, image editors, private browsers, terminal tools, local AI, and games starring Spot the black labrador.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gitguy268.github.io/">
-<link rel="stylesheet" href="styles/base.css?v=20261130-1">
-<link rel="stylesheet" href="styles/site.css?v=20261130-1">
-<link rel="stylesheet" href="styles/shell.css?v=20261130-1">
-<link rel="stylesheet" href="fx/fx.css?v=20261130-1">
+<meta property="og:image" content="https://gitguy268.github.io/images/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucas van de Weerd in large white letters on teal, with a square glass lens beside the name">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lucas van de Weerd","url":"https://gitguy268.github.io/","sameAs":["https://github.com/Gitguy268","https://huggingface.co/Lucasgitguy-co","https://www.linkedin.com/in/lucasvandeweerd","https://twitter.com/lucasvandeweerd"]}</script>
+<link rel="stylesheet" href="styles/base.css?v=20261231-1">
+<link rel="stylesheet" href="styles/site.css?v=20261231-1">
+<link rel="stylesheet" href="styles/shell.css?v=20261231-1">
+<link rel="stylesheet" href="fx/fx.css?v=20261231-1">
+<script src="fx/fx.js?v=20261231-1" defer></script>
+<script src="scripts/app.js?v=20261231-1" defer onerror="delete document.body.dataset.view"></script>
 </head>
 <body>
+<!-- Same rules as getView() in scripts/app.js, before the first paint: no flash of another view, and no images loaded for it.
+     The preloads are the featured pictures from scripts/app.js; check.mjs compares the lists. -->
+<script>{const v=new URLSearchParams(location.search).get('view');document.body.dataset.view=['website','terminal','desktop'].includes(v)?v:!v&&location.hash.length>1?'website':'choose';if(document.body.dataset.view==='website')for(const id of ['midair', 'ultra-realistic-vinyl-player', 'whole-fly'])document.head.append(Object.assign(document.createElement('link'),{rel:'preload',as:'image',href:`images/${id}.webp`}))}</script>
 <div id="chooser" class="experience chooser" hidden>
   <main class="boot-shell" aria-labelledby="boot-title">
     <div class="terminal-chrome"><span>lucas@home: ~</span><span aria-hidden="true">— □ ×</span></div>
@@ -63,13 +74,29 @@
 
 <main id="projects" tabindex="-1">
   <section class="featured-section" id="featured" aria-labelledby="featured-heading" hidden><div class="section-heading"><h2 id="featured-heading">Try these online</h2><p>Three projects you can open now.</p></div><div id="featured-grid" class="featured-grid"></div></section>
-  <div class="collection-heading"><h2>All projects <span id="project-count">49</span></h2><p>Finished things, works in progress, and forks. Each project lists its status and credits.</p></div>
-  <div id="project-controls" class="project-controls" hidden><div class="filter-list" aria-label="Project category"><button type="button" data-filter="all" aria-pressed="true">All <span>49</span></button><button type="button" data-filter="players" aria-pressed="false">Players</button><button type="button" data-filter="spot" aria-pressed="false">Spot</button><button type="button" data-filter="editors" aria-pressed="false">Editors</button><button type="button" data-filter="games" aria-pressed="false">Games</button><button type="button" data-filter="tools" aria-pressed="false">Tools</button><button type="button" data-filter="terminal-ai" aria-pressed="false">Terminal &amp; AI</button><button type="button" data-filter="experiments" aria-pressed="false">Experiments</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project… (press / to jump)" aria-label="Search projects"></label></div>
+  <div class="collection-heading"><h2>All projects <span id="project-count">85</span></h2><p>Finished things, works in progress, and forks. Each project lists its status and credits.</p></div>
+  <div id="project-controls" class="project-controls" hidden><div class="filter-list" aria-label="Project category"><button type="button" data-filter="all" aria-pressed="true">All <span>85</span></button><button type="button" data-filter="players" aria-pressed="false">Players</button><button type="button" data-filter="spot" aria-pressed="false">Spot</button><button type="button" data-filter="editors" aria-pressed="false">Editors</button><button type="button" data-filter="games" aria-pressed="false">Games</button><button type="button" data-filter="tools" aria-pressed="false">Tools</button><button type="button" data-filter="terminal-ai" aria-pressed="false">Terminal &amp; AI</button><button type="button" data-filter="experiments" aria-pressed="false">Experiments</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project… (press / to jump)" aria-label="Search projects"></label></div>
   <p class="results-summary" id="results-summary" role="status" hidden></p><div id="empty-results" class="empty-results" hidden><h3>No matching projects.</h3><p>Try another search or explore all projects.</p><button type="button" id="reset-filters">Clear filters</button></div>
 
   <section class="group" aria-labelledby="players">
     <h2 id="players">Players</h2>
     <div class="project-grid">
+      <article class="project" id="project-midair" data-project="midair" data-category="players" data-status="public" data-demo="https://gitguy268.github.io/midair/" data-source="https://github.com/Gitguy268/midair">
+        <img decoding="async" loading="lazy" src="images/midair.webp" width="1440" height="900" alt="The Midair start page: tuned strings of different lengths hanging from the top of a dark green screen, with a list of modes from Strings to Table tennis">
+        <div>
+          <div class="project-meta"><span>Players</span><span class="status live">Available online</span></div><h3>Midair</h3>
+          <p>Pull strings out of the air in front of your webcam and flick them to play. There are also air drums, a pot that plays its own shape, MRI scans you cut open with a flat hand, and rain that lands on you.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/midair">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#midair">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/midair/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/midair" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-music-m" data-project="music-m" data-category="players" data-status="public" data-demo="https://gitguy268.github.io/Music-M.rs/" data-source="https://github.com/Gitguy268/Music-M.rs">
+        <img decoding="async" loading="lazy" src="images/music-m.webp" width="1440" height="900" alt="The Music-M.rs page: a choice of weights with a Load model button, a style field that says funky bass and drums, and a Make music button">
+        <div>
+          <div class="project-meta"><span>Players</span><span class="status live">Available online</span></div><h3>Music-M.rs</h3>
+          <p>Google’s Magenta RealTime 3 music model, rebuilt in Rust. Type a style and it makes music on your own graphics chip, or plays along with a track you have, in a browser tab or from the command line.</p>
+          <p class="note project-credit">Apache-2.0 licence. Weights CC BY 4.0, from Google’s Magenta RealTime 3. <a href="https://github.com/Gitguy268/Music-M.rs">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#music-m">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/Music-M.rs/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/Music-M.rs" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-ultra-realistic-vinyl-player" data-project="ultra-realistic-vinyl-player" data-category="players" data-status="public" data-demo="https://gitguy268.github.io/ultra-realistic-vinyl-player/" data-source="https://github.com/Gitguy268/ultra-realistic-vinyl-player">
         <img decoding="async" loading="lazy" src="images/ultra-realistic-vinyl-player.webp" width="1440" height="900" alt="A 3D Thorens turntable with a dust cover raised and an orange-label record on the platter, next to panels of VU meters and sound controls">
         <div>
@@ -186,6 +213,14 @@
   <section class="group" aria-labelledby="editors">
     <h2 id="editors">Editors</h2>
     <div class="project-grid">
+      <article class="project" id="project-bloodshot-rs" data-project="bloodshot-rs" data-category="editors" data-status="public" data-source="https://github.com/Gitguy268/bloodshot-rs">
+        <img decoding="async" loading="lazy" src="images/bloodshot-rs.webp" width="1440" height="900" alt="Three frames made with bloodshot-rs: a glazed green bowl in 3D, a title card that says Small Tools, and a simple animated diagram">
+        <div>
+          <div class="project-meta"><span>Editors</span><span class="status live">On GitHub</span></div><h3>bloodshot-rs</h3>
+          <p>A small film studio for coding agents. A film is one JSON file; the program checks it and renders text, motion graphics, sound, 3D and simulations to video, from one binary of 1.8 MB.</p>
+          <p class="note project-credit">MIT licence. A Rust rewrite of parts of <a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> by Anomaly, not affiliated with it. <a href="https://github.com/Gitguy268/bloodshot-rs">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#bloodshot-rs">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/bloodshot-rs" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-paint97" data-project="paint97" data-category="editors" data-status="public" data-demo="https://gitguy268.github.io/paint97/" data-source="https://github.com/Gitguy268/paint97">
         <img decoding="async" src="images/paint97.webp" width="1440" height="900" loading="lazy" alt="A teal Windows 9x desktop with a drawing program open on a flowchart, Minesweeper and Calculator in front of it, and Clippy in the corner">
         <div>
@@ -256,6 +291,14 @@
   <section class="group" aria-labelledby="games">
     <h2 id="games">Games</h2>
     <div class="project-grid">
+      <article class="project" id="project-spot-world" data-project="spot-world" data-category="games" data-status="public" data-demo="https://gitguy268.github.io/spot-world/" data-source="https://github.com/Gitguy268/spot-world">
+        <img decoding="async" loading="lazy" src="images/spot-world.webp" width="1440" height="900" alt="A 3D living room seen from above with a fireplace, a green sofa and a Christmas film on the television, and Spot the black labrador between rings that open his games">
+        <div>
+          <div class="project-meta"><span>Games</span><span class="status live">Available online</span></div><h3>Spot’s World</h3>
+          <p>One 3D house where the games of Spot are rooms. Walk him around, step into a ring to play, and earn biscuits that buy him toys, a bed and a Christmas tree.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/spot-world">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#spot-world">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/spot-world/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/spot-world" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-retro-zip" data-project="retro-zip" data-category="games" data-status="public" data-demo="https://gitguy268.github.io/retro-zip/" data-source="https://github.com/Gitguy268/retro-zip">
         <img decoding="async" loading="lazy" src="images/retro-zip.webp" width="1280" height="860" alt="A neon pink and purple arcade page with a pixel-art retro-zip wordmark, a game on a small screen and a line-up of games to play">
         <div>
@@ -308,6 +351,54 @@
   <section class="group" aria-labelledby="tools">
     <h2 id="tools">Tools</h2>
     <div class="project-grid">
+      <article class="project" id="project-weekbord" data-project="weekbord" data-category="tools" data-status="public" data-demo="https://gitguy268.github.io/weekbord/" data-source="https://github.com/Gitguy268/weekbord">
+        <img decoding="async" loading="lazy" src="images/weekbord.webp" width="1440" height="756" alt="Three phone screens of Weekbord: tapping kitchen appliances, a planned week for £30.39 of a £40 budget, and the shopping list sorted by aisle">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">Available online</span></div><h3>Weekbord</h3>
+          <p>Plan a week of dinners within your budget and get the shopping list, sorted by aisle. It knows 46 dinners and 24 British and Dutch supermarkets, in English or Dutch, without an account.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/weekbord">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#weekbord">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/weekbord/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/weekbord" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-picoglyph" data-project="picoglyph" data-category="tools" data-status="public" data-demo="https://gitguy268.github.io/picoglyph/" data-source="https://github.com/Gitguy268/picoglyph">
+        <img decoding="async" loading="lazy" src="images/picoglyph.webp" width="1440" height="900" alt="The picoglyph page: a photo of Spot in a Christmas hat next to the same picture as a block of 2,848 characters">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">Available online</span></div><h3>picoglyph</h3>
+          <p>Keep a picture or a small file in a piece of text. A picture becomes 1,000 to 8,000 characters you can send in a chat or as a link, and a small AI model on the other side redraws the detail.</p>
+          <p class="note project-credit">MIT licence. Model weights BSD-3-Clause. <a href="https://github.com/Gitguy268/picoglyph">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#picoglyph">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/picoglyph/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/picoglyph" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-repo-doctor" data-project="repo-doctor" data-category="tools" data-status="public" data-demo="https://gitguy268.github.io/repo-doctor/" data-source="https://github.com/Gitguy268/repo-doctor">
+        <img decoding="async" loading="lazy" src="images/repo-doctor.webp" width="1440" height="900" alt="The Repo doctor page for my own account: 13 of 159 repositories need a look, with one small bar per repository and a list of failing checks below">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">Available online</span></div><h3>Repo doctor</h3>
+          <p>One page with everything that needs work in a GitHub account: failing checks, dead demos, old dependencies and repositories to archive. It reads about 150 repositories in under half a minute and changes nothing.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/repo-doctor">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#repo-doctor">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/repo-doctor/" target="_blank" rel="noopener noreferrer">Project page <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/repo-doctor" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-gh-merge" data-project="gh-merge" data-category="tools" data-status="public" data-demo="https://gitguy268.github.io/gh-merge/" data-source="https://github.com/Gitguy268/gh-merge">
+        <img decoding="async" loading="lazy" src="images/gh-merge.webp" width="1440" height="900" alt="The gh merge page, headed Merge all your open pull requests with one command, above a terminal that lists which pull requests would be merged or skipped">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">Available online</span></div><h3>gh merge</h3>
+          <p>An extension for the GitHub CLI that merges every open pull request GitHub can merge, in one repository or all of them. It shows the plan first, and works by hand or with a coding agent.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/gh-merge">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#gh-merge">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/gh-merge/" target="_blank" rel="noopener noreferrer">Project page <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/gh-merge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-kennel" data-project="kennel" data-category="tools" data-status="public" data-source="https://github.com/Gitguy268/kennel">
+        <img decoding="async" loading="lazy" src="images/kennel.webp" width="1440" height="900" alt="Kennel asking What do you want to run, above coloured tiles for Ubuntu, Windows 11, macOS, Fedora, Debian and ten other systems">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">On GitHub</span></div><h3>Kennel</h3>
+          <p>Virtual machines without the setup. Pick one of 84 systems or use your own disc, press Create, and Kennel downloads it, checks it and starts the machine. For macOS, Windows and Linux.</p>
+          <p class="note project-credit">MIT licence. QEMU, the program that runs the machines, is separate and GPL-2.0. <a href="https://github.com/Gitguy268/kennel">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#kennel">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/kennel" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-quillon" data-project="quillon" data-category="tools" data-status="public" data-source="https://github.com/Gitguy268/quillon">
+        <img decoding="async" loading="lazy" src="images/quillon.webp" width="1440" height="900" alt="Quillon in its Agent first style: a chat on the left asked for a fix, and the changed lines of the TypeScript file on the right have Keep and Undo buttons">
+        <div>
+          <div class="project-meta"><span>Tools</span><span class="status live">On GitHub</span></div><h3>Quillon</h3>
+          <p>A small, calm desktop IDE for macOS, Windows and Linux. One box finds files, commands and text, and you review every change a coding agent makes before you keep it.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/quillon">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#quillon">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/quillon" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-edu-code-camp" data-project="edu-code-camp" data-category="tools" data-status="public" data-demo="https://gitguy268.github.io/edu-code-camp/" data-source="https://github.com/Gitguy268/edu-code-camp">
         <img decoding="async" loading="lazy" src="images/edu-code-camp.webp" width="1440" height="900" alt="A Windows 98 style learning dashboard on a teal background, with XP progress, daily quests, a streak, and courses in JavaScript, Python, SQL and Linux">
         <div>
@@ -474,6 +565,38 @@
   <section class="group" aria-labelledby="terminal-ai">
     <h2 id="terminal-ai">Terminal &amp; AI</h2>
     <div class="project-grid">
+      <article class="project" id="project-webia" data-project="webia" data-category="terminal-ai" data-status="public" data-demo="https://gitguy268.github.io/webia/" data-source="https://github.com/Gitguy268/webia">
+        <img decoding="async" loading="lazy" src="images/webia.webp" width="1440" height="900" alt="The Webia start page: a colourful logo above one box to type a message, with buttons for tools and the microphone">
+        <div>
+          <div class="project-meta"><span>Terminal &amp; AI</span><span class="status live">Available online</span></div><h3>Webia</h3>
+          <p>Chat, pictures, speech and music with AI models that run inside the browser tab. Put the page and the models on a USB stick and take them to another computer. No account.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/webia">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#webia">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/webia/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/webia" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-lvw-bench" data-project="lvw-bench" data-category="terminal-ai" data-status="public" data-demo="https://gitguy268.github.io/LvW-bench/" data-source="https://github.com/Gitguy268/LvW-bench">
+        <img decoding="async" loading="lazy" src="images/lvw-bench.webp" width="1440" height="900" alt="The LvW-bench leaderboard, headed Tiny models, scored on your own machine, with accuracy and calibration columns for nine small models">
+        <div>
+          <div class="project-meta"><span>Terminal &amp; AI</span><span class="status live">Available online</span></div><h3>LvW-bench</h3>
+          <p>A benchmark for tiny AI models that runs on your own computer. It scores small decision models and small language models, from the terminal, a desktop app or the browser, and keeps a leaderboard.</p>
+          <p class="note project-credit">MIT licence. <a href="https://github.com/Gitguy268/LvW-bench">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#lvw-bench">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/LvW-bench/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/LvW-bench" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-brutal-llm" data-project="brutal-llm" data-category="terminal-ai" data-status="public" data-source="https://github.com/Gitguy268/brutal-llm">
+        <img decoding="async" loading="lazy" src="images/brutal-llm.webp" width="1440" height="900" alt="A terminal where brutal-llm runs Llama 3.2 3B on an Apple M4: a two-sentence answer about why the sky is blue, at 28.7 tokens a second">
+        <div>
+          <div class="project-meta"><span>Terminal &amp; AI</span><span class="status live">On GitHub</span></div><h3>brutal-llm</h3>
+          <p>Runs GGUF language models on Apple, NVIDIA or no GPU at all, including mixture-of-experts models larger than memory, which it streams from the SSD. One binary, with a server that speaks the OpenAI API.</p>
+          <p class="note project-credit">Apache-2.0 licence. Started from <a href="https://github.com/rohitrppatil9188/ferrous-llm">FerrousLLM</a>. <a href="https://github.com/Gitguy268/brutal-llm">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#brutal-llm">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/brutal-llm" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-injection-firewall" data-project="injection-firewall" data-category="terminal-ai" data-status="public" data-source="https://github.com/Gitguy268/injection-firewall">
+        <img decoding="async" loading="lazy" src="images/injection-firewall.webp" width="1440" height="900" alt="A page with a hidden line that tells an AI assistant to send chat history away, and below it the same page with that line removed by injection-firewall">
+        <div>
+          <div class="project-meta"><span>Terminal &amp; AI</span><span class="status live">On GitHub</span></div><h3>injection-firewall</h3>
+          <p>Sits between your AI agent and an MCP server, and removes hidden instructions from web pages before the agent reads them. A 65 MB model does the scan on your own processor.</p>
+          <p class="note project-credit">Apache-2.0 licence. <a href="https://github.com/Gitguy268/injection-firewall">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#injection-firewall">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/injection-firewall" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-lvw-harness" data-project="lvw-harness" data-category="terminal-ai" data-status="public" data-demo="https://gitguy268.github.io/LvW-harness/" data-source="https://github.com/Gitguy268/LvW-harness">
         <img decoding="async" loading="lazy" src="images/lvw-harness.webp" width="1440" height="900" alt="The LvW web interface on its Skills page, with an install box and a list of installed skills such as code review, research and test-driven development">
         <div>
@@ -576,6 +699,46 @@
   <section class="group" aria-labelledby="experiments">
     <h2 id="experiments">Experiments</h2>
     <div class="plain">
+      <article class="project" id="project-spot-says" data-project="spot-says" data-category="experiments" data-status="public" data-demo="https://gitguy268.github.io/spot-says/" data-source="https://github.com/Gitguy268/spot-says">
+        <img decoding="async" loading="lazy" src="images/spot-says.webp" width="1440" height="900" alt="A photo of Spot with his tongue out next to a speech bubble that says I’m sitting on grass with my tongue out, I’m so glad you’re here, with mood scores below">
+        <div>
+          <div class="project-meta"><span>Experiments</span><span class="status live">Available online</span></div><h3>Spot Says</h3>
+          <p>Upload a sound, photo or video of your dog and get a sentence back. It guesses the mood and puts that guess into words, in English or Dutch, without uploading the file.</p>
+          <p class="note project-credit">MIT licence for the code. Models CC BY-NC-SA 4.0, not for commercial use. <a href="https://github.com/Gitguy268/spot-says">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#spot-says">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/spot-says/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/spot-says" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-whole-fly" data-project="whole-fly" data-category="experiments" data-status="public" data-demo="https://gitguy268.github.io/whole-fly/" data-source="https://github.com/Gitguy268/whole-fly">
+        <img decoding="async" loading="lazy" src="images/whole-fly.webp" width="1440" height="900" alt="A detailed 3D fruit fly with red eyes on a blue and white checked tablecloth, under the title Whole Fly and a Start button">
+        <div>
+          <div class="project-meta"><span>Experiments</span><span class="status live">Available online</span></div><h3>Whole Fly</h3>
+          <p>Press Start and a fruit fly goes about its business on a kitchen table. His nervous system is the wiring of one real fly, 166,700 neurons, all simulated on your computer while you watch.</p>
+          <p class="note project-credit">MIT licence. Connectome CC BY 4.0, by the FlyEM team at Janelia and collaborators. <a href="https://github.com/Gitguy268/whole-fly">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#whole-fly">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/whole-fly/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/whole-fly" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-c137-portal-gun" data-project="c137-portal-gun" data-category="experiments" data-status="public" data-demo="https://gitguy268.github.io/C137-Portal-Gun/" data-source="https://github.com/Gitguy268/C137-Portal-Gun">
+        <img decoding="async" loading="lazy" src="images/c137-portal-gun.webp" width="1440" height="900" alt="An interactive 3D model of a white portal gun with a glowing green chamber on a dark blueprint background, its parts labelled by hand">
+        <div>
+          <div class="project-meta"><span>Experiments</span><span class="status live">Available online</span></div><h3>C-137 Portal Gun</h3>
+          <p>Everything to build a life-size portal gun prop that lights up and makes sound but fires nothing: a 3D workbench, blueprints, parts to print, a shopping list and the firmware.</p>
+          <p class="note project-credit">MIT licence for the code. Models and drawings CC BY 4.0. Unofficial fan project. <a href="https://github.com/Gitguy268/C137-Portal-Gun">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#c137-portal-gun">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/C137-Portal-Gun/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/C137-Portal-Gun" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-pengpt-local" data-project="pengpt-local" data-category="experiments" data-status="public" data-demo="https://gitguy268.github.io/PenGPT-Local/" data-source="https://github.com/Gitguy268/PenGPT-Local">
+        <img decoding="async" loading="lazy" src="images/pengpt-local.webp" width="1440" height="900" alt="The PenGPT Local page with the text Hello world! Café mañana written in cursive handwriting on a lined page">
+        <div>
+          <div class="project-meta"><span>Experiments</span><span class="status live">Available online</span></div><h3>PenGPT Local (fork)</h3>
+          <p>Any text in your own handwriting. Draw three words or show it a photo, and a small model on your device writes the rest in that hand, with every letter a little different each time.</p>
+          <p class="note project-credit">Fork of <a href="https://github.com/greydanus/pengpt">greydanus/pengpt</a>. Apache-2.0 licence. <a href="https://github.com/Gitguy268/PenGPT-Local">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#pengpt-local">Docs</a><a class="action demo-link" href="https://gitguy268.github.io/PenGPT-Local/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="action source-link" href="https://github.com/Gitguy268/PenGPT-Local" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+      <article class="project" id="project-metalface" data-project="metalface" data-category="experiments" data-status="public" data-source="https://github.com/Gitguy268/metalface">
+        <img decoding="async" loading="lazy" src="images/metalface.webp" width="1440" height="900" alt="A steel mask with two dark eye holes and rivets, drawn entirely in coloured text characters on black inside a faint ring">
+        <div>
+          <div class="project-meta"><span>Experiments</span><span class="status live">On GitHub</span></div><h3>metalface</h3>
+          <p>A metal mask made of text characters that loops from laser wireframe to steel to molten gold, in the terminal or as a 60 FPS video. There is no picture or 3D model inside, only a formula for the metal.</p>
+          <p class="note project-credit">MIT licence. Fan project; the idea comes from @sungurcasina. <a href="https://github.com/Gitguy268/metalface">Source on GitHub</a>.</p>
+        <div class="project-actions"><a class="action docs-link" href="docs/index.html#metalface">Docs</a><a class="action source-link" href="https://github.com/Gitguy268/metalface" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div></div>
+      </article>
       <article class="project" id="project-spot-moodboard" data-project="spot-moodboard" data-category="experiments" data-status="public" data-demo="https://gitguy268.github.io/spot-moodboard/" data-source="https://github.com/Gitguy268/spot-moodboard">
         <img decoding="async" loading="lazy" src="images/spot-moodboard.webp" width="1440" height="900" alt="Polaroid-style pictures of Spot, a black labrador in Santa hats and jumpers, pinned with red pins and tape on a cork board">
         <div>
@@ -626,6 +789,22 @@
     </div>
   </section>
 
+  <section class="group about" id="models" aria-labelledby="models-heading">
+    <h2 id="models-heading">AI models</h2>
+    <div>
+      <p>I also train small models that run on your own computer. Each model page has the test scores, also when a model missed its target.</p>
+      <ul class="model-list">
+        <li><a href="https://huggingface.co/Lucasgitguy-co/Ultimate-OCR-7">Ultimate-OCR-7</a> Reads handwriting and print in Dutch and English, with 0.8 billion parameters.</li>
+        <li><a href="https://huggingface.co/Lucasgitguy-co/Crev-0.5B">Crev-0.5B</a> Answers yes/no, multiple choice and score questions about text, screenshots and documents, each with a probability.</li>
+        <li><a href="https://huggingface.co/Lucasgitguy-co/cohere-transcribe-2x2-nano">cohere-transcribe-2x2-nano</a> Speech to text in 16 languages: Cohere Transcribe 2 Nano with Welsh and Swahili added. Not an official Cohere model.</li>
+        <li><a href="https://huggingface.co/Lucasgitguy-co/LvW-Dictate-1.5B">LvW-Dictate-1.5B</a> Turns speech into clean text without the ums, repeats and false starts. The cleanup works on English.</li>
+        <li><a href="https://huggingface.co/Lucasgitguy-co/LvW-MusicTag">LvW-MusicTag</a> Tempo, key, mood and genre of a song from one 9 MB model. Tempo reached the target I had set; key and mood did not.</li>
+        <li><a href="https://huggingface.co/Lucasgitguy-co/Unlimited-Vector">Unlimited-Vector</a> Turns simple chart images into editable SVG, trained further from Baidu’s Unlimited-SVG.</li>
+      </ul>
+      <p><a href="https://huggingface.co/Lucasgitguy-co">All models and datasets on Hugging Face</a></p>
+    </div>
+  </section>
+
   <section class="group about" id="about" aria-labelledby="about-heading">
     <h2 id="about-heading">About</h2>
     <div>
@@ -633,7 +812,8 @@
       <p>Several projects are forks. I took an open-source project I liked and kept adding to it, and each one names whose work it started from.</p>
       <address>
         <a href="mailto:l.a.vandeweerd@gmail.com">l.a.vandeweerd@gmail.com</a><br>
-        <a href="https://github.com/Gitguy268">github.com/Gitguy268</a>
+        <a href="https://github.com/Gitguy268">github.com/Gitguy268</a><br>
+        <a href="https://huggingface.co/Lucasgitguy-co">huggingface.co/Lucasgitguy-co</a>
       </address>
     </div>
   </section>
@@ -647,7 +827,7 @@
 </main>
 
 <footer>
-  <p class="footer-count"><span data-fx-dots id="footer-count">60</span> <span>projects, all made on my own computer.</span></p>
+  <p class="footer-count"><span data-fx-dots id="footer-count">85</span> <span>projects, all made on my own computer.</span></p>
   <p>The glass at the top runs the shaders of <a href="https://github.com/iyinchao/liquid-glass-studio">Liquid Glass Studio</a> by Charles Yin. The type is Anybody and Atkinson Hyperlegible Next. This page makes no network requests beyond its own files.</p>
   <p>The <a href="docs/index.html">docs</a> explain how every project works. <a href="https://github.com/Gitguy268/Gitguy268.github.io">Source of this page</a>, MIT licence.</p>
   <p class="cursor-picker" id="cursor-picker" role="group" aria-label="Cursor style" hidden>Cursor: <button type="button" data-cursor-pick="system" aria-pressed="true">System</button> <button type="button" data-cursor-pick="vinyl" aria-pressed="false">Vinyl</button> <button type="button" data-cursor-pick="glass" aria-pressed="false">Liquid glass</button> <button type="button" data-cursor-pick="spot" aria-pressed="false">Spot’s fur</button></p>
@@ -660,7 +840,5 @@
 <section id="terminal" class="experience terminal-experience" aria-label="Terminal portfolio" hidden></section>
 <section id="desktop" class="experience desktop-experience" aria-label="Windows 98 desktop" hidden></section>
 <noscript><p class="noscript-note">You’re viewing the complete website. The terminal and desktop experiences use JavaScript.</p></noscript>
-<script src="fx/fx.js?v=20261130-1" defer></script>
-<script src="scripts/app.js?v=20261130-1" defer></script>
 </body>
 </html>

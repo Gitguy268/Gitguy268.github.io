@@ -33,7 +33,7 @@ console.log(`ok: ${links.length} links, ${images.length} images`);
 
 // Every presentation reads these canonical articles. IDs must remain stable and unique.
 const cards = [...html.matchAll(/<article class="project"([^>]*)>([\s\S]*?)<\/article>/g)];
-assert.equal(cards.length, 66, 'preserve all 66 projects');
+assert.equal(cards.length, 85, 'preserve all 85 projects');
 const ids = cards.map(([,attrs]) => attrs.match(/data-project="([^"]+)"/)[1]);
 assert.equal(new Set(ids).size, ids.length, 'duplicate project ID');
 const categories = new Set(['players','spot','editors','games','tools','terminal-ai','experiments']);
@@ -42,7 +42,7 @@ for (const [,attrs,body] of cards) {
   assert.match(body, /<h3>.+<\/h3>/);
   assert.match(body, /class="note project-credit"/);
   if (attrs.includes('data-status="unpublished"')) assert.doesNotMatch(attrs, /data-demo=/);
-  if (attrs.includes('data-status="public"')) assert.match(attrs, /data-demo="https:\/\//);
+  if (attrs.includes('data-status="public"')) assert.match(attrs, /data-(demo|source)="https:\/\//);
 }
 const allIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(allIds).size, allIds.length, 'duplicate HTML ID');
@@ -59,10 +59,19 @@ for (const file of ['scripts/app.js','scripts/terminal.js','scripts/desktop.js',
 }
 assert.doesNotMatch(html, /<script[^>]+src="(?:glass.js|scripts\/(?:desktop|mines|terminal).js)"/, 'load experiences only when selected');
 assert.ok(existsSync(local('404.html')));
-assert.equal(cards.filter(([,attrs])=>attrs.includes('data-status="public"')).length,66,'publication status must stay consistent');
-assert.equal(cards.filter(([,attrs,body])=>body.includes('Fork of')).length,10,'retain all fork credits');
+assert.equal(cards.filter(([,attrs])=>attrs.includes('data-status="public"')).length,cards.length,'publication status must stay consistent');
+assert.equal(cards.filter(([,attrs,body])=>body.includes('Fork of')).length,11,'retain all fork credits');
 assert.doesNotMatch(readFileSync(local('scripts/app.js'),'utf8'),/loadScript\('scripts\/mines.js'\)/,'defer the game until its app is opened');
-console.log('ok: 66 canonical projects, unique IDs, local CSS assets, lazy experience scripts');
+// The numbers in the HTML show without JavaScript, and llms.txt lists the same projects.
+for (const [, count] of html.matchAll(/(?:id="(?:project|footer)-count"|aria-pressed="true">All <span)>(\d+)</g)) assert.equal(Number(count), cards.length, 'update the project count in index.html');
+const featured = readFileSync(local('scripts/app.js'), 'utf8').match(/for \(const id of (\[.+?\])\)/)[1];
+assert.ok(html.includes(`for(const id of ${featured})`), 'the preloads in index.html must match the featured projects in app.js');
+const llms = readFileSync(local('llms.txt'), 'utf8');
+for (const [,,body] of cards) {
+  const title = body.match(/<h3>(.+?)<\/h3>/)[1].replaceAll('&amp;', '&');
+  assert.ok(llms.includes(title), `llms.txt misses ${title}`);
+}
+console.log('ok: 85 canonical projects, unique IDs, local CSS assets, lazy experience scripts');
 
 // The docs page: same rules for links, images and requests, and one page per project.
 const docsHtml = readFileSync(local('docs/index.html'), 'utf8');

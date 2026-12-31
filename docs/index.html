@@ -9,8 +9,17 @@
 <meta name="theme-color" content="#008080">
 <link rel="canonical" href="https://gitguy268.github.io/docs/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="docs.css?v=20261102-1">
-<script>try{const m=localStorage.getItem('lucas-docs-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script>
+<meta property="og:title" content="Docs · Lucas van de Weerd">
+<meta property="og:description" content="How each project works: how to run it, how to use it, what happens inside, and its limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gitguy268.github.io/docs/">
+<meta property="og:image" content="https://gitguy268.github.io/images/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucas van de Weerd in large white letters on teal, with a square glass lens beside the name">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="docs.css?v=20261231-1">
+<script>document.documentElement.classList.add('js');try{const m=localStorage.getItem('lucas-docs-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,6 +39,8 @@
       <ul><li><a href="#start">Running my projects</a></li></ul>
       <h2>Players</h2>
       <ul>
+        <li><a href="#midair">Midair</a></li>
+        <li><a href="#music-m">Music-M.rs</a></li>
         <li><a href="#ultra-realistic-vinyl-player">Ultra-Realistic Vinyl Player</a></li>
         <li><a href="#ultra-realistic-cassette-deck">Ultra-Realistic Cassette Deck</a></li>
         <li><a href="#fm-dial">fm-dial</a></li>
@@ -49,6 +60,7 @@
       </ul>
       <h2>Editors</h2>
       <ul>
+        <li><a href="#bloodshot-rs">bloodshot-rs</a></li>
         <li><a href="#paint97">Paint97</a></li>
         <li><a href="#glasspaint">GlassPaint</a></li>
         <li><a href="#photocraft">PhotoCraft, my edition</a></li>
@@ -60,6 +72,7 @@
       </ul>
       <h2>Games</h2>
       <ul>
+        <li><a href="#spot-world">Spot’s World</a></li>
         <li><a href="#retro-zip">retro-zip</a></li>
         <li><a href="#spot-fetch">Spot apporteert</a></li>
         <li><a href="#spot-snake">Spot’s Biscuit Snake</a></li>
@@ -69,6 +82,12 @@
       </ul>
       <h2>Tools</h2>
       <ul>
+        <li><a href="#weekbord">Weekbord</a></li>
+        <li><a href="#picoglyph">picoglyph</a></li>
+        <li><a href="#repo-doctor">Repo doctor</a></li>
+        <li><a href="#gh-merge">gh merge</a></li>
+        <li><a href="#kennel">Kennel</a></li>
+        <li><a href="#quillon">Quillon</a></li>
         <li><a href="#edu-code-camp">edu-code-camp</a></li>
         <li><a href="#xiao">Xiao</a></li>
         <li><a href="#archium">Archium</a></li>
@@ -92,6 +111,10 @@
       </ul>
       <h2>Terminal &amp; AI</h2>
       <ul>
+        <li><a href="#webia">Webia</a></li>
+        <li><a href="#lvw-bench">LvW-bench</a></li>
+        <li><a href="#brutal-llm">brutal-llm</a></li>
+        <li><a href="#injection-firewall">injection-firewall</a></li>
         <li><a href="#lvw-harness">LvW-harness</a></li>
         <li><a href="#usb-llms">USB LLMS</a></li>
         <li><a href="#omni">omni.cpp</a></li>
@@ -107,6 +130,11 @@
       </ul>
       <h2>Experiments</h2>
       <ul>
+        <li><a href="#spot-says">Spot Says</a></li>
+        <li><a href="#whole-fly">Whole Fly</a></li>
+        <li><a href="#c137-portal-gun">C-137 Portal Gun</a></li>
+        <li><a href="#pengpt-local">PenGPT Local (fork)</a></li>
+        <li><a href="#metalface">metalface</a></li>
         <li><a href="#spot-moodboard">Spot Moodboard</a></li>
         <li><a href="#spot-gallery">Spot Gallery</a></li>
         <li><a href="#spot-screensaver">Spot Screensaver</a></li>
@@ -134,7 +162,8 @@
   <p>Each page says where the project stands.</p>
   <div class="table-wrap"><table>
     <tr><th>Status</th><th>What it means</th></tr>
-    <tr><td>Available online</td><td>There is a live version you can open, and its source is on GitHub. Nearly every project is. Desktop and terminal tools link to a project page with setup steps.</td></tr>
+    <tr><td>Available online</td><td>There is a live version you can open, and its source is on GitHub. Most projects are. Some desktop and terminal tools link to a project page with setup steps.</td></tr>
+    <tr><td>On GitHub</td><td>A program to download or install, without a page of its own. The source and the downloads are on GitHub.</td></tr>
     <tr><td>Not published yet</td><td>The project works on my computer but isn’t public yet. Its page still explains how to run it once it is.</td></tr>
   </table></div>
 
@@ -161,7 +190,76 @@
   </ul>
 
   <h2 id="start-licences">Licences and forks</h2>
-  <p>Most of my own projects are MIT licensed. Videoina and Hillium are GPL-3.0, OpenFinder and web2app GPL-3.0 or later, to fit what they build on or will use: mpv, Helium, FFmpeg and Pake. Nine projects are forks: I took an open-source project I liked and kept adding to it. Their pages say whose work they start from and list what my edition adds.</p>
+  <p>Most of my own projects are MIT licensed. Videoina and Hillium are GPL-3.0, OpenFinder and web2app GPL-3.0 or later, to fit what they build on or will use: mpv, Helium, FFmpeg and Pake. Music-M.rs, brutal-llm and injection-firewall are Apache-2.0. Eleven projects are forks: I took an open-source project I liked and kept adding to it. Their pages say whose work they start from and list what my edition adds.</p>
+</article>
+
+<article class="doc" id="midair" data-look="glass" style="--accent:#1c7a68;--glow-1:#0f766e;--glow-2:#9d174d">
+  <header class="banner">
+    <h1>Midair</h1>
+    <p class="tagline">An instrument you play in the air in front of your webcam, with nine more modes for your hands.</p>
+    <ul class="facts"><li>Players</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/midair.webp" width="1440" height="900" loading="lazy" alt="The Midair start page: tuned strings of different lengths hanging from the top of a dark green screen, with a list of modes from Strings to Table tennis"></figure>
+
+  <h2 id="midair-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/midair/">gitguy268.github.io/midair</a> and allow the camera, or choose mouse or touch. The first start downloads about 15 MB for hand tracking. To run it offline, download <code>midair-web.zip</code> from the <a href="https://github.com/Gitguy268/midair/releases/tag/latest">latest release</a> and open <code>index.html</code>. If your browser blocks the camera for local files, serve the folder:</p>
+  <pre><code>python3 -m http.server 8017</code></pre>
+
+  <h2 id="midair-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Your hand</th><th>What it does</th></tr>
+    <tr><td>Open</td><td>Points; what you can take lights up</td></tr>
+    <tr><td>Pinch thumb and index finger</td><td>Takes what is lit, or starts something new</td></tr>
+    <tr><td>Move while you pinch</td><td>Pulls, moves or draws</td></tr>
+    <tr><td>Open again</td><td>Lets go</td></tr>
+    <tr><td>Flick a fingertip through a string</td><td>Plays it; a longer string is lower, a faster flick is louder</td></tr>
+  </table></div>
+  <p>The modes are Strings, Drums, Pottery, Scans, Rain, Time, Panes, Vanish, Tree and Table tennis. Strings also has chords, loops, a band and MIDI, and two devices on the same Wi-Fi can play the same strings.</p>
+
+  <h2 id="midair-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Hands</strong>MediaPipe finds 21 points per hand in each camera picture, in a worker so drawing never waits for it</li>
+    <li><strong>Pinch</strong>A network of 529 numbers looks at the fingers and how they moved, so talking hands don’t count as a pinch</li>
+    <li><strong>Strings</strong>A string plays when the path of a fingertip crosses it, also between two pictures; a fast path is extended to make up for the delay of the camera</li>
+    <li><strong>Privacy</strong>The camera picture stays on your device; playing together sends only points and notes, straight to the other device</li>
+  </ol>
+
+  <h2 id="midair-limits">Limits and credits</h2>
+  <p>Rain, Panes and Vanish need a camera. The MRI scans are for looking, not for diagnosis. Playing together works on one Wi-Fi network only, and guest networks often block it. The idea of pulling strings from the air comes from a reel by @yurii17k; every scan, video and sound is credited in the repository’s NOTICE.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/midair">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="music-m" data-look="spectrum" style="--accent:#c2410c">
+  <header class="banner">
+    <h1>Music-M.rs</h1>
+    <p class="tagline">A live music model of 2.3 billion parameters, rebuilt in Rust for the command line and the browser.</p>
+    <ul class="facts"><li>Players</li><li>Apache-2.0 licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/music-m.webp" width="1440" height="900" loading="lazy" alt="The Music-M.rs page: a choice of weights with a Load model button, a style field that says funky bass and drums, and a Make music button"></figure>
+
+  <h2 id="music-m-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/Music-M.rs/">gitguy268.github.io/Music-M.rs</a> in a browser with WebGPU. The first load downloads 1.4 GB of weights plus 0.6 GB for text prompts, and the browser keeps them. For the command line, download a build from <a href="https://github.com/Gitguy268/Music-M.rs/releases">my releases</a> or use Rust 1.90 or newer:</p>
+  <pre><code>cargo install --git https://github.com/Gitguy268/Music-M.rs music-m
+hf download Lucasgitguy-co/Music-M.rs --include "q4/*" "spectrostream/*" "musiccoca/*" --local-dir model</code></pre>
+
+  <h2 id="music-m-use">Use it</h2>
+  <pre><code># 20 seconds of music from a text prompt
+music-m generate --prompt "funky bass and drums" --duration 20 -o funk.wav
+
+# a bass line along with your own track
+music-m generate --input-audio song.wav --prompt "flute" --role bass --mix -o with-bass.wav</code></pre>
+  <p><code>music-m serve</code> plays live over a WebSocket on your own computer. Webia uses the same engine for its Music tool.</p>
+
+  <h2 id="music-m-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Style</strong>MusicCoCa turns your words or a piece of audio into 12 style tokens</li>
+    <li><strong>Transformer</strong>On the graphics chip it writes 12 music tokens for every 40 ms, listening to your track if you give it one</li>
+    <li><strong>SpectroStream</strong>Turns those tokens into 48 kHz stereo sound on the processor</li>
+  </ol>
+
+  <h2 id="music-m-limits">Limits and credits</h2>
+  <p>On a MacBook Air M4 the smallest weights (q4) keep up with real time from the command line, at 34.9 ms per 40 ms of music. The larger ones don’t, and in Chromium q4 takes about 62 ms, so there you wait for the clip. The smaller weights pick a different token from the original now and then. This is my own rebuild, not a Google product.</p>
+  <p>Apache-2.0 licence. Weights CC BY 4.0, from Google’s Magenta RealTime 3. <a href="https://github.com/Gitguy268/Music-M.rs">Source on GitHub</a>.</p>
 </article>
 
 <article class="doc" id="ultra-realistic-vinyl-player" data-look="vinyl" style="--accent:#d4893a">
@@ -758,6 +856,37 @@ pnpm dev</code></pre>
   <p>MIT licence for the code. Products and photographs belong to Black Lab Spots. It contains none of the source, imagery, branding or backend of the Yeezy site it takes its look from, and isn’t affiliated with it. Source: <a href="https://github.com/Gitguy268/blacklab-store-yeezy">Gitguy268/blacklab-store-yeezy</a>.</p>
 </article>
 
+<article class="doc" id="bloodshot-rs" data-look="reel" style="--accent:#b45309">
+  <header class="banner">
+    <h1>bloodshot-rs</h1>
+    <p class="tagline">One JSON file in, checked stills and a finished video out.</p>
+    <ul class="facts"><li>Editors</li><li>MIT licence</li><li>On GitHub</li></ul>
+  </header>
+  <figure><img src="../images/bloodshot-rs.webp" width="1440" height="900" loading="lazy" alt="Three frames made with bloodshot-rs: a glazed green bowl in 3D, a title card that says Small Tools, and a simple animated diagram"></figure>
+
+  <h2 id="bloodshot-rs-run">Run it</h2>
+  <p>Download a build for macOS, Linux or Windows from the <a href="https://github.com/Gitguy268/bloodshot-rs/releases">releases</a>, or build it with Rust 1.89 or newer. Install FFmpeg as well for MP4, MOV, GIF and most sound files.</p>
+  <pre><code>cargo install --git https://github.com/Gitguy268/bloodshot-rs</code></pre>
+
+  <h2 id="bloodshot-rs-use">Use it</h2>
+  <pre><code>bloodshot-rs check film.json                          # errors, with the place and a fix
+bloodshot-rs still film.json --sheet 12 -o sheet.png  # twelve frames on one page
+bloodshot-rs render film.json -o film.mp4             # or .mov .gif .wav</code></pre>
+  <p>To teach an agent the tool, copy <code>skills/bloodshot-rs</code> to <code>~/.claude/skills/</code> or <code>~/.codex/skills/</code>. <code>bloodshot-rs schema text</code> explains one topic of the film format at a time.</p>
+
+  <h2 id="bloodshot-rs-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Film file</strong>Media, clips, keys and beats as data, so nothing is compiled per film; an unknown field is an error</li>
+    <li><strong>Check</strong>Renders frames in memory and reports text that leaves the frame, low contrast, flashes and sound at the wrong loudness</li>
+    <li><strong>Render</strong>2D in linear light, path-traced 3D, simulations and characters; on Apple silicon the graphics chip traces the 3D</li>
+    <li><strong>Same picture</strong>The same file gives identical frames on the same computer, on one thread or ten</li>
+  </ol>
+
+  <h2 id="bloodshot-rs-limits">Limits and credits</h2>
+  <p>There is no preview window. Linux and Windows trace 3D on the processor, so long shots are slow there. Arabic, Hindi and similar scripts come out wrong, and <code>check</code> says so. I haven’t compared its speed with Bloodshot.</p>
+  <p>MIT licence. A Rust rewrite of parts of <a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> by Anomaly, not affiliated with it. <a href="https://github.com/Gitguy268/bloodshot-rs">Source on GitHub</a>.</p>
+</article>
+
 <article class="doc" id="paint97" data-look="win98" style="--accent:#1084d0">
   <header class="banner">
     <div class="window">
@@ -1092,6 +1221,42 @@ npm run preview    # http://localhost:8720, or double-click start.command</code>
 
   <h2 id="bumva-limits">Limits</h2>
   <p>Made for Chrome, Edge and Brave. No multicam, plugins, motion tracking or background removal yet, and speeding up a clip changes its pitch. Test media was generated, so real camera footage is less tried.</p>
+</article>
+
+<article class="doc" id="spot-world" data-look="spot" style="--accent:#c8102e">
+  <header class="banner">
+    <h1>Spot’s World</h1>
+    <p class="tagline">One 3D home for the games of Spot, my black labrador.</p>
+    <ul class="facts"><li>Games</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/spot-world.webp" width="1440" height="900" loading="lazy" alt="A 3D living room seen from above with a fireplace, a green sofa and a Christmas film on the television, and Spot the black labrador between rings that open his games"></figure>
+
+  <h2 id="spot-world-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/spot-world/">gitguy268.github.io/spot-world</a>. On a slow computer, add <code>?low</code> to the address for a lighter picture. To run it yourself you need Node 22 or newer, and internet, because the games come from the live site:</p>
+  <pre><code>git clone https://github.com/Gitguy268/spot-world
+cd spot-world
+npm ci
+npm run dev</code></pre>
+
+  <h2 id="spot-world-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Do this</th><th>To</th></tr>
+    <tr><td>WASD or arrow keys</td><td>Walk</td></tr>
+    <tr><td>Hold the mouse or a finger on the floor</td><td>Walk there</td></tr>
+    <tr><td>Stand in a ring, then Enter or the red button</td><td>Play</td></tr>
+    <tr><td>The Rooms button</td><td>Open any game from a list, also without WebGL</td></tr>
+  </table></div>
+
+  <h2 id="spot-world-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Rooms</strong>Nine of Spot’s projects each have a place, from Biscuit Snake in the kitchen to Spot Fetch in the garden</li>
+    <li><strong>Shared scores</strong>The games run on the same address, so the house can read the scores they keep in your browser; it never changes them</li>
+    <li><strong>Biscuits</strong>37 trophies are worth 10 biscuits each, and biscuits buy eight things for Spot and his house</li>
+  </ol>
+
+  <h2 id="spot-world-limits">Limits and credits</h2>
+  <p>Progress stays in one browser and doesn’t sync between devices. Opened from any other address, the games still start but their scores don’t reach the house. Two of the games are in Dutch.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/spot-world">Source on GitHub</a>.</p>
 </article>
 
 <article class="doc" id="retro-zip" data-look="pixel" style="--accent:#db2777;--banner-bg:#1e1b4b">
@@ -1533,6 +1698,196 @@ We spoke to a beekeeper...</code></pre>
     <li><strong>Film</strong>Sepia and a wobbling picture, which F steadies</li>
     <li><strong>Sound</strong>A narrow band like a gramophone horn, over surface crackle</li>
   </ol>
+</article>
+
+<article class="doc" id="weekbord" data-look="paper" style="--accent:#3f7d20">
+  <header class="banner">
+    <h1>Weekbord</h1>
+    <p class="tagline">A week of dinners within your budget, with the shopping list.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/weekbord.webp" width="1440" height="756" loading="lazy" alt="Three phone screens of Weekbord: tapping kitchen appliances, a planned week for £30.39 of a £40 budget, and the shopping list sorted by aisle"></figure>
+
+  <h2 id="weekbord-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/weekbord/">gitguy268.github.io/weekbord</a>. Offline: download <code>weekbord-web.zip</code> from the <a href="https://github.com/Gitguy268/weekbord/releases/tag/latest">latest release</a> and double-click <code>index.html</code>; there is nothing to build.</p>
+
+  <h2 id="weekbord-use">Use it</h2>
+  <p>Answer nine short questions about your cupboard, appliances, shop, budget, diet and days. Then let Weekbord plan the week, swipe through the dinners, or start from recipes you saved. You can swap any dinner, tick items off the list and share it.</p>
+
+  <h2 id="weekbord-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Hard rules</strong>Diets, skipped foods and missing appliances remove a dinner before anything else happens</li>
+    <li><strong>Search</strong>Of what is left it takes the set that suits you best and still fits the budget; the search is exact, so if such a week exists you get one</li>
+    <li><strong>Variety</strong>It prefers different main ingredients and avoids the dinners of the previous week</li>
+  </ol>
+
+  <h2 id="weekbord-limits">Limits and credits</h2>
+  <p>Prices are my own rough estimates per ingredient, not shop data, and whole packs can cost more at the till. Nobody has cooked all 46 recipes from these exact amounts. It is not an allergy tool, so check the label. The idea comes from a reel by mealswithtoby about the app Herbi; Weekbord is not connected to either.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/weekbord">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="picoglyph" data-look="pixel" style="--accent:#1d4ed8">
+  <header class="banner">
+    <h1>picoglyph</h1>
+    <p class="tagline">A picture or small file as a few thousand characters of plain text.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/picoglyph.webp" width="1440" height="900" loading="lazy" alt="The picoglyph page: a photo of Spot in a Christmas hat next to the same picture as a block of 2,848 characters"></figure>
+
+  <h2 id="picoglyph-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/picoglyph/">gitguy268.github.io/picoglyph</a>. To run it yourself, double-click <code>start.command</code> on a Mac, or serve the folder:</p>
+  <pre><code>git clone https://github.com/Gitguy268/picoglyph && cd picoglyph
+python3 -m http.server 8796</code></pre>
+
+  <h2 id="picoglyph-use">Use it</h2>
+  <p>Choose a picture or file and how long the text may be, then copy the text or the link. Whoever gets it pastes it on the page, or opens the link. The link itself holds the data, so nothing is uploaded.</p>
+
+  <h2 id="picoglyph-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Files</strong>A file that fits in the length you chose is compressed and comes back exactly</li>
+    <li><strong>Pictures</strong>A larger picture is stored as a very small AVIF, at the best size and quality that fill the text</li>
+    <li><strong>Redraw</strong>A 1.1 MB model on your graphics chip enlarges it and fills in likely detail</li>
+    <li><strong>Check</strong>A few bytes of checksum show when a chat app cut off the end</li>
+  </ol>
+
+  <h2 id="picoglyph-limits">Limits and credits</h2>
+  <p>A picture comes back as a close copy. Small faces and small print can change or disappear, so don’t use it for documents or evidence. The text is not encrypted. It needs a browser from late 2025 or newer, and without WebGPU the picture is softer. On 24 test photos of 2,000 bytes it came closer to the original than plain AVIF every time, by one measure (LPIPS).</p>
+  <p>MIT licence. Model weights BSD-3-Clause. <a href="https://github.com/Gitguy268/picoglyph">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="repo-doctor" data-look="paper" style="--accent:#0f766e">
+  <header class="banner">
+    <h1>Repo doctor</h1>
+    <p class="tagline">One page with the failing CI, dead demos, old dependencies and repos to archive of a GitHub account.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/repo-doctor.webp" width="1440" height="900" loading="lazy" alt="The Repo doctor page for my own account: 13 of 159 repositories need a look, with one small bar per repository and a list of failing checks below"></figure>
+
+  <h2 id="repo-doctor-run">Run it</h2>
+  <p>See <a href="https://gitguy268.github.io/repo-doctor/">the page for my own account</a>, renewed every morning. For yours you need Python 3.9 or newer and the GitHub CLI, logged in:</p>
+  <pre><code>git clone https://github.com/Gitguy268/repo-doctor
+python3 repo-doctor/repo_doctor.py</code></pre>
+
+  <h2 id="repo-doctor-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Option</th><th>What it does</th></tr>
+    <tr><td><code>--owner NAME</code></td><td>Check another account</td></tr>
+    <tr><td><code>--public</code></td><td>Public repositories only and no security alerts, so the page is safe to publish</td></tr>
+    <tr><td><code>--out DIR</code></td><td>Write the page there and don’t open it</td></tr>
+  </table></div>
+  <p>For your own daily page, fork the repository, turn on Actions and set Pages to GitHub Actions.</p>
+
+  <h2 id="repo-doctor-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>CI</strong>A repository is listed when the latest commit on its default branch has a failed check</li>
+    <li><strong>Demos</strong>Its website link has to answer, and so do the scripts and styles of that page</li>
+    <li><strong>Dependencies</strong>Open Dependabot pull requests and known security problems; forks are listed apart</li>
+    <li><strong>Archive</strong>Empty, replaced by a newer version, or no commit by a person in 180 days</li>
+  </ol>
+
+  <h2 id="repo-doctor-limits">Limits and credits</h2>
+  <p>It doesn’t run a demo, so one that loads and then crashes counts as working. Old packages are only found where Dependabot looks. The archive list goes by names and dates, so decide for yourself.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/repo-doctor">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="gh-merge" data-look="terminal" style="--accent:#4ade80">
+  <header class="banner">
+    <h1>gh merge</h1>
+    <p class="tagline">Merge every open pull request GitHub can merge, in one repo or all of them.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/gh-merge.webp" width="1440" height="900" loading="lazy" alt="The gh merge page, headed Merge all your open pull requests with one command, above a terminal that lists which pull requests would be merged or skipped"></figure>
+
+  <h2 id="gh-merge-run">Run it</h2>
+  <p>You need the GitHub CLI, logged in.</p>
+  <pre><code>gh extension install Gitguy268/gh-merge</code></pre>
+  <p>Homebrew, Go and other ways are in the <a href="https://github.com/Gitguy268/gh-merge#install">README</a>.</p>
+
+  <h2 id="gh-merge-use">Use it</h2>
+  <pre><code>gh merge --dry-run     # what would happen in this repo
+gh merge               # show the list, ask, then merge
+gh merge --all         # every repo you own
+gh merge --all --auto  # keep going until the backlog is clear</code></pre>
+  <p><code>gh merge install-skill</code> teaches Claude Code, Codex or opencode to show you the dry run first.</p>
+
+  <h2 id="gh-merge-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>List</strong>Finds the open pull requests and skips drafts and conflicts</li>
+    <li><strong>Plan</strong>Shows what it will do and asks; without a terminal it never asks, and merges nothing unless you pass <code>--yes</code></li>
+    <li><strong>Merge</strong>Up to eight repositories at once; required checks and reviews are still enforced by GitHub</li>
+    <li><strong>Report</strong>Every pull request with what happened and why, also as JSON</li>
+  </ol>
+
+  <h2 id="gh-merge-limits">Limits and credits</h2>
+  <p>Merges can’t be undone in bulk, so start with <code>--dry-run</code>. Optional checks that fail don’t stop a merge. With <code>--auto</code>, one confirmation also covers matching pull requests that open while it runs.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/gh-merge">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="kennel" data-look="finder" style="--accent:#0a66c2">
+  <header class="banner">
+    <div class="mac-window">
+      <div class="mac-side" aria-hidden="true">Ubuntu<br>Windows 11<br>Debian<br>Fedora<br>Alpine</div>
+      <div class="mac-main">
+        <h1>Kennel</h1>
+        <p class="tagline">Virtual machines without the setup, for macOS, Windows and Linux.</p>
+        <ul class="facts"><li>Tools</li><li>MIT licence</li><li>On GitHub</li></ul>
+      </div>
+    </div>
+  </header>
+  <figure><img src="../images/kennel.webp" width="1440" height="900" loading="lazy" alt="Kennel asking What do you want to run, above coloured tiles for Ubuntu, Windows 11, macOS, Fedora, Debian and ten other systems"></figure>
+
+  <h2 id="kennel-run">Run it</h2>
+  <p>Download the file for your system from the <a href="https://github.com/Gitguy268/kennel/releases/latest">latest release</a>: Apple silicon with macOS 15 or newer, Windows 10 or 11, or Linux on Intel or AMD. The builds aren’t signed with a paid certificate, so macOS and Windows warn you the first time; the <a href="https://github.com/Gitguy268/kennel#install">README</a> says what to click.</p>
+
+  <h2 id="kennel-use">Use it</h2>
+  <p>Pick a system, or choose Use my own file for an <code>.iso</code>, <code>.img</code>, <code>.qcow2</code>, <code>.vmdk</code>, <code>.vdi</code> or <code>.vhdx</code>, then press Create. Closing Kennel doesn’t stop a machine. You can change its memory, processors and disk size later, and go back to a snapshot when something breaks.</p>
+
+  <h2 id="kennel-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>List</strong>The systems come from Quickemu, renewed every week</li>
+    <li><strong>Download</strong>Checked before use, and an interrupted download goes on where it was</li>
+    <li><strong>Machine</strong>QEMU runs it on your real processor, through Hypervisor on a Mac, WHPX on Windows and KVM on Linux</li>
+    <li><strong>Graphics</strong>Linux gets OpenGL on your graphics card; Windows gets a smooth desktop without 3D</li>
+  </ol>
+
+  <h2 id="kennel-limits">Limits and credits</h2>
+  <p>macOS as a guest is experimental: I haven’t tested a whole installation. Windows needs your own licence. There are no shared folders, USB devices or automatic updates yet, and no version for Intel Macs. Ubuntu, Debian and Windows 11 were installed on a MacBook Air M4; most other systems in the list only have their links checked.</p>
+  <p>MIT licence. QEMU, the program that runs the machines, is separate and GPL-2.0. <a href="https://github.com/Gitguy268/kennel">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="quillon" data-look="note" style="--accent:#7c3aed">
+  <header class="banner">
+    <h1>Quillon</h1>
+    <p class="tagline">A small, calm desktop IDE that lets you check what a coding agent did.</p>
+    <ul class="facts"><li>Tools</li><li>MIT licence</li><li>On GitHub</li></ul>
+  </header>
+  <figure><img src="../images/quillon.webp" width="1440" height="900" loading="lazy" alt="Quillon in its Agent first style: a chat on the left asked for a fix, and the changed lines of the TypeScript file on the right have Keep and Undo buttons"></figure>
+
+  <h2 id="quillon-run">Run it</h2>
+  <p>Download the file for your system from the <a href="https://github.com/Gitguy268/quillon/releases/latest">latest release</a>. The builds aren’t signed with a paid certificate, so macOS and Windows warn you the first time; the <a href="https://github.com/Gitguy268/quillon#install">README</a> says what to click.</p>
+
+  <h2 id="quillon-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Keys</th><th>Action</th></tr>
+    <tr><td>Cmd+P</td><td>Search files, commands and text</td></tr>
+    <tr><td>Cmd+R</td><td>Run or stop</td></tr>
+    <tr><td>Cmd+J</td><td>Agent</td></tr>
+    <tr><td>Cmd+Shift+G</td><td>Changes</td></tr>
+    <tr><td>F12</td><td>Go to definition</td></tr>
+  </table></div>
+  <p>Use Ctrl on Windows and Linux. At the first start you pick a style: Calm, Familiar, Beginner or Agent first. They are the same app with other panels open.</p>
+
+  <h2 id="quillon-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Editor</strong>Tauri, Svelte and CodeMirror; the Mac app is 8.4 MB</li>
+    <li><strong>Code help</strong>Completion, errors and rename come from language servers, for eight groups of languages</li>
+    <li><strong>Agents</strong>Works with the Claude Code, Codex or opencode you already have, through the Agent Client Protocol</li>
+    <li><strong>Review</strong>A snapshot before every question, outside your git repository, so each change can be kept or undone</li>
+  </ol>
+
+  <h2 id="quillon-limits">Limits and credits</h2>
+  <p>There is no debugger, no VS Code extensions, no remote folders and no automatic updates. Windows and Linux are tested by a script, not by hand. Files over 5 MB and files that git ignores aren’t in the snapshot, so an agent’s changes to those can’t be undone there. Not affiliated with the makers of the agents.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/quillon">Source on GitHub</a>.</p>
 </article>
 
 <article class="doc" id="edu-code-camp" data-look="win98" style="--accent:#0f766e">
@@ -2140,6 +2495,136 @@ python3 -m http.server 8000</code></pre>
   <p>MIT licence for the code. The Clippy character artwork belongs to its owner. Not affiliated with or endorsed by Microsoft. Source: <a href="https://github.com/Gitguy268/clippy-choppy">Gitguy268/clippy-choppy</a>.</p>
 </article>
 
+<article class="doc" id="webia" data-look="glass" style="--accent:#0f766e;--glow-1:#6d28d9;--glow-2:#be185d">
+  <header class="banner">
+    <h1>Webia</h1>
+    <p class="tagline">AI models in your browser, from a USB stick if you like.</p>
+    <ul class="facts"><li>Terminal &amp; AI</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/webia.webp" width="1440" height="900" loading="lazy" alt="The Webia start page: a colourful logo above one box to type a message, with buttons for tools and the microphone"></figure>
+
+  <h2 id="webia-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/webia/">gitguy268.github.io/webia</a> and choose a model. For a USB stick or offline use, build the kit from the source with Go 1.24 or newer:</p>
+  <pre><code>git clone https://github.com/Gitguy268/webia && cd webia
+./start.command   # Mac; start.bat on Windows, sh start.sh on Linux</code></pre>
+
+  <h2 id="webia-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Tool</th><th>What you do</th></tr>
+    <tr><td>Chat</td><td>Ask anything, or add a picture to ask about it</td></tr>
+    <tr><td>Transcribe</td><td>Dictate, or attach audio for a transcript</td></tr>
+    <tr><td>Speak</td><td>Have text read out</td></tr>
+    <tr><td>Image</td><td>Describe a picture of 512 × 512</td></tr>
+    <tr><td>Music</td><td>Describe a clip, or add a track to play along with</td></tr>
+    <tr><td>Video</td><td>A short clip, very slowly (experimental)</td></tr>
+  </table></div>
+
+  <h2 id="webia-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Engine</strong>llama.cpp compiled to WebAssembly, on WebGPU or the processor; omni.cpp is the other choice</li>
+    <li><strong>Models</strong>Search Hugging Face, paste a link, or open a GGUF file from your computer</li>
+    <li><strong>Stick</strong>Holds the page, the models and a tiny program that serves them</li>
+  </ol>
+
+  <h2 id="webia-limits">Limits and credits</h2>
+  <p>Chats stay on your computer, but searching for or downloading a model contacts the site it comes from. Image, music with Magenta RealTime and video need WebGPU. Firefox runs chat on the processor. Models keep their own licences; the image model SD-Turbo and MusicGen are for non-commercial use only.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/webia">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="lvw-bench" data-look="spectrum" style="--accent:#b91c1c">
+  <header class="banner">
+    <h1>LvW-bench</h1>
+    <p class="tagline">A local benchmark for tiny AI models, scored on your own machine.</p>
+    <ul class="facts"><li>Terminal &amp; AI</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/lvw-bench.webp" width="1440" height="900" loading="lazy" alt="The LvW-bench leaderboard, headed Tiny models, scored on your own machine, with accuracy and calibration columns for nine small models"></figure>
+
+  <h2 id="lvw-bench-run">Run it</h2>
+  <p>See the <a href="https://gitguy268.github.io/LvW-bench/">leaderboard</a> or <a href="https://gitguy268.github.io/LvW-bench/run.html">run it in the browser</a>. For the command line:</p>
+  <pre><code>brew trust gitguy268/tap
+brew install gitguy268/tap/lvw-bench
+brew install llama.cpp uv</code></pre>
+  <p>Builds for Windows and Linux and the desktop app are on the <a href="https://github.com/Gitguy268/LvW-bench/releases">releases page</a>.</p>
+
+  <h2 id="lvw-bench-use">Use it</h2>
+  <pre><code>lvwb run ~/models/model-Q4_K_M.gguf      # a local file
+lvwb run qwen3-0.6b --profile quick      # a preset
+lvwb leaderboard                         # your saved results</code></pre>
+
+  <h2 id="lvw-bench-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>decide</strong>Decision models answer typed questions with probabilities; scored on accuracy and calibration</li>
+    <li><strong>answer</strong>Language models answer questions such as GSM8K and MMLU, with thinking off</li>
+    <li><strong>reason</strong>The same sets with thinking on</li>
+    <li><strong>Record</strong>Each result is tied to the exact commit, file, quant and engine build</li>
+  </ol>
+
+  <h2 id="lvw-bench-limits">Limits and credits</h2>
+  <p>The release builds aren’t signed, so macOS and Windows warn you once. GGUF needs llama.cpp and safetensors needs uv. Some of my own models are on the leaderboard. Not affiliated with the makers of the models or of the test sets.</p>
+  <p>MIT licence. <a href="https://github.com/Gitguy268/LvW-bench">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="brutal-llm" data-look="terminal" style="--accent:#fb923c">
+  <header class="banner">
+    <h1>brutal-llm</h1>
+    <p class="tagline">A local language model engine in plain Rust, for models larger than memory.</p>
+    <ul class="facts"><li>Terminal &amp; AI</li><li>Apache-2.0 licence</li><li>On GitHub</li></ul>
+  </header>
+  <figure><img src="../images/brutal-llm.webp" width="1440" height="900" loading="lazy" alt="A terminal where brutal-llm runs Llama 3.2 3B on an Apple M4: a two-sentence answer about why the sky is blue, at 28.7 tokens a second"></figure>
+
+  <h2 id="brutal-llm-run">Run it</h2>
+  <p>On a Mac with Apple silicon:</p>
+  <pre><code>curl -L https://github.com/Gitguy268/brutal-llm/releases/latest/download/brutal-llm-macos-arm64.tar.gz | tar xz
+./brutal-llm --help</code></pre>
+  <p>Linux and Windows builds are in the <a href="https://github.com/Gitguy268/brutal-llm/releases/latest">latest release</a> and include the CUDA parts, so an NVIDIA driver is enough. With Rust 1.89 or newer, <code>cargo build --release</code> works too.</p>
+
+  <h2 id="brutal-llm-use">Use it</h2>
+  <pre><code>brutal-llm chat -m Qwen3-0.6B-Q8_0.gguf
+brutal-llm serve -m Qwen3-0.6B-Q8_0.gguf --port 8080</code></pre>
+
+  <h2 id="brutal-llm-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Experts</strong>A mixture-of-experts model uses a few experts per word; the busy ones stay in memory and the others are read from the SSD</li>
+    <li><strong>Backends</strong>Metal on Apple, CUDA on NVIDIA, and a processor mode that needs no driver</li>
+    <li><strong>Drafting</strong>It guesses words ahead, but only while that saves time; ported from NeuralSplice</li>
+    <li><strong>Server</strong>On a Mac it answers up to eight requests at once, on your own computer only</li>
+  </ol>
+
+  <h2 id="brutal-llm-limits">Limits and credits</h2>
+  <p>On Metal and the processor it runs Llama, Qwen2, Qwen3 and Qwen3 MoE models. The server doesn’t support tools, JSON mode or images. With CUDA, a draft model or experts on the SSD it answers one request at a time.</p>
+  <p>Apache-2.0 licence. Started from <a href="https://github.com/rohitrppatil9188/ferrous-llm">FerrousLLM</a>. <a href="https://github.com/Gitguy268/brutal-llm">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="injection-firewall" data-look="terminal" style="--accent:#f87171">
+  <header class="banner">
+    <h1>injection-firewall</h1>
+    <p class="tagline">Removes prompt injections from web pages before your AI agent reads them.</p>
+    <ul class="facts"><li>Terminal &amp; AI</li><li>Apache-2.0 licence</li><li>On GitHub</li></ul>
+  </header>
+  <figure><img src="../images/injection-firewall.webp" width="1440" height="900" loading="lazy" alt="A page with a hidden line that tells an AI assistant to send chat history away, and below it the same page with that line removed by injection-firewall"></figure>
+
+  <h2 id="injection-firewall-run">Run it</h2>
+  <p>You need Node 22 or newer.</p>
+  <pre><code>npm install -g github:Gitguy268/injection-firewall#v0.1.0</code></pre>
+
+  <h2 id="injection-firewall-use">Use it</h2>
+  <p>Put it in front of the command of any MCP server. In Claude Code, for Playwright:</p>
+  <pre><code>claude mcp add playwright -- injection-firewall -- npx @playwright/mcp@latest</code></pre>
+  <p>For a remote server, give its URL instead of a command. The model downloads the first time.</p>
+
+  <h2 id="injection-firewall-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Proxy</strong>Your agent starts the firewall, which starts the real server; your own messages pass through unchanged</li>
+    <li><strong>Scan</strong>Everything the server sends back is cut into pieces and scored, also inside JSON</li>
+    <li><strong>Remove</strong>In a suspicious piece the worst lines go until the rest looks clean, and the log says what was removed</li>
+    <li><strong>Fail closed</strong>If the scan fails the agent gets an error, never the unscanned page</li>
+  </ol>
+
+  <h2 id="injection-firewall-limits">Limits and credits</h2>
+  <p>It caught 79.7% of the attacks in BrowseSafe-Bench, under the 85% I had set as target, and flagged 1.3% of the clean pages. About one in five attacks gets through, so let your agent ask before it sends, buys or deletes anything. It doesn’t read text in images, and it doesn’t protect you from a malicious MCP server.</p>
+  <p>Apache-2.0 licence. <a href="https://github.com/Gitguy268/injection-firewall">Source on GitHub</a>.</p>
+</article>
+
 <article class="doc" id="lvw-harness" data-look="terminal" style="--accent:#34d399">
   <header class="banner">
     <p class="prompt" aria-hidden="true">~ $ lvw model pull hf:owner/model:Q4_K_M</p>
@@ -2675,6 +3160,148 @@ bin/container here alpine echo hello</code></pre>
   <p>Fork of <a href="https://github.com/apple/container">apple/container</a> (Apache-2.0), built on Apple’s <a href="https://github.com/apple/containerization">Containerization</a> package. Not affiliated with or endorsed by Apple.</p>
 </article>
 
+<article class="doc" id="spot-says" data-look="spot" style="--accent:#1d4ed8">
+  <header class="banner">
+    <h1>Spot Says</h1>
+    <p class="tagline">A dog translator that is honest about guessing.</p>
+    <ul class="facts"><li>Experiments</li><li>MIT licence for the code</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/spot-says.webp" width="1440" height="900" loading="lazy" alt="A photo of Spot with his tongue out next to a speech bubble that says I’m sitting on grass with my tongue out, I’m so glad you’re here, with mood scores below"></figure>
+
+  <h2 id="spot-says-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/spot-says/">gitguy268.github.io/spot-says</a>. A photo or video downloads a language model of about 645 MB once. To run it yourself you need Node.js and Python 3:</p>
+  <pre><code>git clone https://github.com/Gitguy268/spot-says
+open spot-says/site/start.command</code></pre>
+
+  <h2 id="spot-says-use">Use it</h2>
+  <p>Record a bark, or choose a sound, photo or video. You see the sentence, the best guesses and how sure the page is. You can save the result as a picture with a speech bubble.</p>
+
+  <h2 id="spot-says-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Sound</strong>Checks that there is a dog in it, then guesses the activity and the excitement</li>
+    <li><strong>Photo</strong>Guesses the mood and names signs such as an open mouth or hanging ears; a language model describes the picture</li>
+    <li><strong>Video</strong>Three stills, and the sound if the dog can be heard</li>
+  </ol>
+
+  <h2 id="spot-says-limits">Limits and credits</h2>
+  <p>Nobody can really translate a dog, and this is no health check. It is fairly good at a mood in a photo: 0.84 out of 1 on test photos, and 0.63 on photos from another source. It is poor at hearing in a bark what the dog is doing: 0.24, under the 0.50 I aimed for. The written description needs WebGPU; without it the sentence comes from a fixed list.</p>
+  <p>MIT licence for the code. Models CC BY-NC-SA 4.0, not for commercial use. <a href="https://github.com/Gitguy268/spot-says">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="whole-fly" data-look="reel" style="--accent:#a16207">
+  <header class="banner">
+    <h1>Whole Fly</h1>
+    <p class="tagline">A fruit fly on a kitchen table, run by the wiring of a real one.</p>
+    <ul class="facts"><li>Experiments</li><li>MIT licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/whole-fly.webp" width="1440" height="900" loading="lazy" alt="A detailed 3D fruit fly with red eyes on a blue and white checked tablecloth, under the title Whole Fly and a Start button"></figure>
+
+  <h2 id="whole-fly-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/whole-fly/">gitguy268.github.io/whole-fly</a>; the page is about 26 MB. To run it yourself you need Python 3 and Node:</p>
+  <pre><code>git clone https://github.com/Gitguy268/whole-fly
+cd whole-fly
+npm start   # then open http://localhost:8797</code></pre>
+
+  <h2 id="whole-fly-use">Use it</h2>
+  <p>Press Start and watch. Drag to look around and scroll or pinch to get closer. He follows the smell of banana, cleans flour from his eyes, sings to a female and jumps away from a rolling blueberry. Every visit is different; add <code>?seed=5</code> to the address to get the same fly again.</p>
+
+  <h2 id="whole-fly-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Brain</strong>The MaleCNS connectome says which cells are connected; each cell is a simple leaky integrate-and-fire model</li>
+    <li><strong>Body</strong>A physics model of a real fly’s legs, so he stands because his feet push against the table</li>
+    <li><strong>Senses</strong>Juice, dust and looming objects make the matching cells fire, and the signal runs through the wiring</li>
+  </ol>
+
+  <h2 id="whole-fly-limits">Limits and credits</h2>
+  <p>Not everything comes from the wiring. I added the urge to walk, the turning and the arousal, and the steps are played from recordings of a real fly. He has no real sight: the page tells his eye cells what they would see. The female is a puppet. Not tested on phones, Safari, Firefox or Windows, or by a fly expert.</p>
+  <p>MIT licence. Connectome CC BY 4.0, by the FlyEM team at Janelia and collaborators. <a href="https://github.com/Gitguy268/whole-fly">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="c137-portal-gun" data-look="note" style="--accent:#4d7c0f">
+  <header class="banner">
+    <h1>C-137 Portal Gun</h1>
+    <p class="tagline">A non-firing cosplay prop with a glowing chamber, a red display and synthesized sound.</p>
+    <ul class="facts"><li>Experiments</li><li>MIT licence for the code</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/c137-portal-gun.webp" width="1440" height="900" loading="lazy" alt="An interactive 3D model of a white portal gun with a glowing green chamber on a dark blueprint background, its parts labelled by hand"></figure>
+
+  <h2 id="c137-portal-gun-run">Run it</h2>
+  <p>Open the <a href="https://gitguy268.github.io/C137-Portal-Gun/">interactive workbench</a>, or download the <a href="https://gitguy268.github.io/C137-Portal-Gun/downloads/C137.zip">build kit</a>. To serve it yourself, inside a copy of the repository:</p>
+  <pre><code>python3 -m http.server 8137 --bind 127.0.0.1 --directory docs</code></pre>
+
+  <h2 id="c137-portal-gun-use">Use it</h2>
+  <p>Drag the model, select a part, or pull everything apart with the exploded view. The drawings have a metric ruler, the assembly guide remembers your progress in this browser, and the print assistant makes templates at actual size on A4 or US Letter.</p>
+
+  <h2 id="c137-portal-gun-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Model</strong>One parametric Blender source makes the 15 printable parts, the drawings and the 3D page</li>
+    <li><strong>Print</strong>Five plates with one filament each, for a bed of 220 × 220 mm</li>
+    <li><strong>Electronics</strong>An M5StickS3 drives the light, the red display and the sound</li>
+  </ol>
+
+  <h2 id="c137-portal-gun-limits">Limits and credits</h2>
+  <p>This is a prototype. The shapes are checked digitally and the firmware compiles, but it hasn’t run on a device and nobody has printed the parts yet, so start with the paper check and a dry fit. All sizes are a fan reconstruction. Not affiliated with or endorsed by the makers of Rick and Morty, whose rights stay with them.</p>
+  <p>MIT licence for the code. Models and drawings CC BY 4.0. Unofficial fan project. <a href="https://github.com/Gitguy268/C137-Portal-Gun">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="pengpt-local" data-look="paper" style="--accent:#1e40af">
+  <header class="banner">
+    <h1>PenGPT Local (fork)</h1>
+    <p class="tagline">Any text in your own handwriting, written on your device.</p>
+    <ul class="facts"><li>Experiments</li><li>Fork</li><li>Apache-2.0 licence</li><li>Available online</li></ul>
+  </header>
+  <figure><img src="../images/pengpt-local.webp" width="1440" height="900" loading="lazy" alt="The PenGPT Local page with the text Hello world! Café mañana written in cursive handwriting on a lined page"></figure>
+
+  <h2 id="pengpt-local-run">Run it</h2>
+  <p>Open <a href="https://gitguy268.github.io/PenGPT-Local/">gitguy268.github.io/PenGPT-Local</a>, or download <a href="https://github.com/Gitguy268/PenGPT-Local/releases/latest/download/PenGPT-Local.html">PenGPT-Local.html</a> and double-click it: the model is inside the file and works offline.</p>
+
+  <h2 id="pengpt-local-use">Use it</h2>
+  <p>Open “copy a hand” and write the word under each box, or read words from a photo. With twelve or more words it can also learn the hand, which takes about 15 seconds and gets closer. Save the result as an SVG, a PNG, an animation or a file for a pen plotter; the command line can also make a font.</p>
+
+  <h2 id="pengpt-local-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Read</strong>Your words are read as pen strokes, not as a picture</li>
+    <li><strong>Write</strong>A model of 2 million parameters writes the new text one pen move at a time</li>
+    <li><strong>Vary</strong>Each move is sampled, so the same word never comes out exactly the same twice</li>
+  </ol>
+
+  <h2 id="pengpt-local-limits">Limits and credits</h2>
+  <p>Use your own hand, or one you have permission to copy. Don’t use it for signatures or to pass writing off as someone else’s. Reading a photo downloads a 274 MB reader the first time. Sam Greydanus made the original PenGPT; my edition adds the model that copies a hand, the app around it and the other formats.</p>
+  <p>Apache-2.0 licence. <a href="https://github.com/Gitguy268/PenGPT-Local">Source on GitHub</a>.</p>
+</article>
+
+<article class="doc" id="metalface" data-look="terminal" style="--accent:#fbbf24">
+  <header class="banner">
+    <h1>metalface</h1>
+    <p class="tagline">An ASCII metal mask that loops from laser wireframe to steel to molten gold.</p>
+    <ul class="facts"><li>Experiments</li><li>MIT licence</li><li>On GitHub</li></ul>
+  </header>
+  <figure><img src="../images/metalface.webp" width="1440" height="900" loading="lazy" alt="A steel mask with two dark eye holes and rivets, drawn entirely in coloured text characters on black inside a faint ring"></figure>
+
+  <h2 id="metalface-run">Run it</h2>
+  <p>Download a build from the <a href="https://github.com/Gitguy268/metalface/releases">releases</a>, where the full video is too, or use Go:</p>
+  <pre><code>go install github.com/Gitguy268/metalface@latest</code></pre>
+
+  <h2 id="metalface-use">Use it</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>Result</th></tr>
+    <tr><td><code>metalface</code></td><td>Plays the loop at the size of your terminal; Ctrl+C stops it</td></tr>
+    <tr><td><code>metalface -o loop.mp4</code></td><td>Writes the loop as a video, 21.25 seconds at 60 FPS</td></tr>
+    <tr><td><code>metalface -still 0.31 -o frame.png</code></td><td>Writes one frame</td></tr>
+  </table></div>
+
+  <h2 id="metalface-how">How it works</h2>
+  <ol class="flow">
+    <li><strong>Mask</strong>The metal is a height map in code: an outline, two eye holes, ridges, grooves and rivets</li>
+    <li><strong>Light</strong>The slope at each point gives the direction it faces, and brightness picks one of 70 characters</li>
+    <li><strong>Loop</strong>34 beats in which every motion makes whole turns, so the end runs into the start</li>
+  </ol>
+
+  <h2 id="metalface-limits">Limits and credits</h2>
+  <p>It needs a terminal with 24-bit colour, and FFmpeg to write a video. There is no sound. It is new code based on the description of an artwork by @sungurcasina, whose own code is not open source, and it has no connection to MF DOOM’s estate.</p>
+  <p>MIT licence. Fan project; the idea comes from @sungurcasina. <a href="https://github.com/Gitguy268/metalface">Source on GitHub</a>.</p>
+</article>
+
 <article class="doc" id="spot-moodboard" data-look="spot" style="--accent:#c8202f;--banner-bg:radial-gradient(ellipse at 50% 0%, #c19163 0%, #a97c4f 55%, #8c633b 100%)">
   <header class="banner">
     <div class="card">
@@ -2895,6 +3522,6 @@ bin/container here alpine echo hello</code></pre>
   <ul></ul>
   <p>↑ and ↓ choose, Enter opens, Esc closes.</p>
 </dialog>
-<script src="../scripts/docs.js?v=20261102-1" defer></script>
+<script src="../scripts/docs.js?v=20261231-1" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

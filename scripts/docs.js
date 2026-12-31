@@ -189,5 +189,6 @@
   });
 
   addEventListener('hashchange', () => show(false));
+  document.documentElement.classList.add('ready');
   show(true);
 })();

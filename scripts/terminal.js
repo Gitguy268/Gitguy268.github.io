@@ -39,7 +39,7 @@
     const defaultFeedback='↑ ↓ history · Tab complete · Ctrl+L clear';
     const help = {help:'Show this command guide', about:'A little about Lucas', projects:'Browse the whole collection', 'projects <category>':`Filter: ${categories.join(', ')}`, 'open <project-id>':'Read a project and find its links',contact:'Email and GitHub',github:'Show the GitHub profile link',clear:'Clear command output',history:'List this session’s commands','ls / cd / cat / pwd':'Browse the categories as folders','neofetch':'Show system info, with Spot','theme [mint|amber|hyper|crt]':'Choose a terminal color','cursor [system|vinyl|glass|spot]':'Change the mouse cursor','website / desktop':'Switch experience',exit:'Return to the welcome screen'};
     function projectList(items) {
-      return `<div class="terminal-project-list">${items.map(p=>`<div><button data-command="open ${e(p.id)}">${e(p.id)}</button><small>${e(p.title)} · ${e(p.category)} · ${p.status==='public'?'available online':'not published yet'}</small></div>`).join('')}</div>`;
+      return `<div class="terminal-project-list">${items.map(p=>`<div><button data-command="open ${e(p.id)}">${e(p.id)}</button><small>${e(p.title)} · ${e(p.category)} · ${e(p.where)}</small></div>`).join('')}</div>`;
     }
     function run(raw) {
       const command = raw.trim(); if (!command) return;
@@ -66,7 +66,7 @@
         }
         case 'pwd': output=`<p>/home/guest${cwd?'/'+e(cwd):''}</p>`; break;
         case 'neofetch': {
-          const info=['guest@lucas','-----------','OS: a portfolio in your browser','Shell: portfolio-sh',`Projects: ${projects.length} (${projects.filter(p=>p.status==='public').length} online)`,`Theme: ${theme}`,`Cursor: ${document.documentElement.dataset.cursor||'system'}`,'Dog: Spot, black labrador'];
+          const info=['guest@lucas','-----------','OS: a portfolio in your browser','Shell: portfolio-sh',`Projects: ${projects.length} (${projects.filter(p=>p.demo).length} online)`,`Theme: ${theme}`,`Cursor: ${document.documentElement.dataset.cursor||'system'}`,'Dog: Spot, black labrador'];
           output=`<pre class="terminal-neofetch">${info.map((line,i)=>`<span class="mint">${e((spot[i]||'').padEnd(18))}</span>${e(line)}`).join('\n')}</pre>`; break;
         }
         case 'sudo': output='<p>guest is not in the sudoers file. This incident will be reported to Spot.</p>'; break;

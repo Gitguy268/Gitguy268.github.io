@@ -76,3 +76,11 @@ Every card and docs page was compared with its project's source, LICENSE file, g
 ## Sharper images, 19 October 2026
 
 The 25 card images are now WebP, 1440 px wide where the source allows: audiocheck and OpenFinder come from 1280 px screenshots, Spot's Biscuit Snake is 1272 px and the container dashboard 1100 px, because that is what their sources hold. They are made from each project's own screenshots, or captured again at 2× in Playwright (TabShell headed, because headless Chromium draws xterm's WebGL glyphs at double size at 2×; LiquidFrame on a throwaway library). The largest is 226 kB. `node check.mjs` and the tests pass, every image loads over http and `file://`, and nothing returns an error.
+
+## 19 new projects and a page that no longer jumps, 31 December 2026
+
+Layout shift, measured in Playwright Chromium with a slow connection and a processor slowed four times, before and after: website on a phone 0.40 to 0.001, website on a desktop 0.19 to 0.008, docs on a phone 0.88 to 0. The start screen no longer loads any project images. The largest picture on a phone appears after about 1.1 s instead of 1.7 s; on a desktop it stays at about 1.8 s.
+
+`node check.mjs` and `node --test tests/*.test.mjs` pass. Playwright Chromium: filters, search, the jump dialog, links with a hash, Back and Forward, a project without a demo in the terminal and on the desktop, no JavaScript, `scripts/app.js` or `scripts/docs.js` blocked, and `file://`. On the 19 new docs pages, titles reach 3:1 and other banner text and links 4.5:1 or better, at 1280 px in light and 360 px in dark, without horizontal scroll.
+
+Not checked: Safari, Firefox, a real phone and screen readers.

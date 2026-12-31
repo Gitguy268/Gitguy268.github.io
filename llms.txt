@@ -10,19 +10,22 @@ Start at https://gitguy268.github.io/ to choose an experience.
 Docs explaining how each project works: https://gitguy268.github.io/docs/
 
 All views share the same project information. The complete semantic portfolio
-is in index.html. Some projects are unpublished; do not invent demo links.
+is in index.html. Projects without a demo link are on GitHub only; do not invent demo links.
 
 ## Projects
 
-- Players: Ultra-Realistic Vinyl Player, Four Stem Player, Realistic Vinyl Player, 8-Bit Vinyl Player, iPod.js (local files), audiocheck, Videoina
+- Players: Midair, Music-M.rs, Ultra-Realistic Vinyl Player, Ultra-Realistic Cassette Deck, fm-dial, Vinyl Shelf, Four Stem Player, Realistic Vinyl Player, 8-Bit Vinyl Player, iPod.js (local files), audiocheck, Videoina
 - Spot: BlackLabSpotsShop, Black Lab Spots storefront, Blacklabspots grid shop
-- Editors: Paint97, GlassPaint, PhotoCraft (his edition), Pikado, Textarea, LiquidFrame, Flashnack
-- Games: retro-zip, Spot apporteert, Spot's Biscuit Snake, Spot-light, The Rubber Hose Revue
-- Tools: edu-code-camp, Xiao, Archium, Hillium, Skyhold, OpenFinder, Convert to it!, Retrofind, web2app, Qrer, QRcodeforeveryone, htmltopng, Better Aiko (fork), Clippy Choppy
-- Terminal & AI: LvW-harness, USB LLMS, TabShell, needle, QuickTalk, Glyphium, textarea-cli, opencode (fork), superfile (fork), container (fork)
-- Experiments: Cozy Christmas Lab, Vinyl Player, Vinyl Player for Spotify
+- Editors: bloodshot-rs, Paint97, GlassPaint, PhotoCraft, my edition, Pikado, Textarea, LiquidFrame, Flashnack, Bumva
+- Games: Spot’s World, retro-zip, Spot apporteert, Spot’s Biscuit Snake, Spot-light, Spot-light HD, The Rubber Hose Revue
+- Tools: Weekbord, picoglyph, Repo doctor, gh merge, Kennel, Quillon, edu-code-camp, Xiao, Archium, web-pak, glassform, scrapefire, speakturn, LinkClean, Agent Smiley, Hillium, Skyhold, OpenFinder, Convert to it!, Retrofind, web2app, Qrer, QRcodeforeveryone, htmltopng, Better Aiko, Clippy Choppy
+- Terminal & AI: Webia, LvW-bench, brutal-llm, injection-firewall, LvW-harness, USB LLMS, omni.cpp, TabShell, needle, spot, QuickTalk, Glyphium, textarea-cli, opencode, my edition, superfile, my edition, container, my edition
+- Experiments: Spot Says, Whole Fly, C-137 Portal Gun, PenGPT Local (fork), metalface, Spot Moodboard, Spot Gallery, Spot Screensaver, Cozy Christmas Lab, Vinyl Player, Vinyl Player for Spotify, YE LAYERS
+
+AI models: https://huggingface.co/Lucasgitguy-co
 
 ## Contact
 
 - Email: l.a.vandeweerd@gmail.com
 - GitHub: https://github.com/Gitguy268
+- Hugging Face: https://huggingface.co/Lucasgitguy-co
